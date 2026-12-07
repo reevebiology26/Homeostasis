@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR A-Level Biology: Homeostasis, Thermoregulation &amp; the Kidney (Ch. 15)</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons CDN -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts: Outfit, Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        renal: {
+                            950: '#070f18',
+                            900: '#0e1d2e',
+                            800: '#162f4a',
+                            700: '#1f4268',
+                        },
+                        filtrate: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                        },
+                        thermo: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                        },
+                        plasma: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                        },
+                        balance: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                        },
+                        crimson: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f1f5f9;
+            color: #0e1d2e;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: #0284c7; border-radius: 5px; }
+
+        /* Thermal & Renal Equilibrium Splash Background */
+        .homeo-bg {
+            background-color: #070f18;
+            background-image:
+                radial-gradient(circle at 18% 22%, rgba(249, 115, 22, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 82% 78%, rgba(14, 165, 233, 0.28) 0%, transparent 48%),
+                linear-gradient(155deg, #0e1d2e 0%, #070f18 100%);
+        }
+
+        /* Theme Animations */
+        @keyframes fluidFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.34; }
+            50% { transform: translateY(-20px) rotate(12deg); opacity: 0.72; }
+        }
+        @keyframes thermoPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 4px #0ea5e9); }
+            45% { transform: scale(1.38) translateY(-3px) rotate(-8deg); filter: drop-shadow(0 0 18px #fb923c); }
+        }
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px) rotate(-3deg); }
+            50% { transform: translateX(5px) rotate(3deg); }
+            75% { transform: translateX(-4px) rotate(-2deg); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fluid-float { animation: fluidFloat 8.5s ease-in-out infinite; }
+        .animate-thermo-pulse { animation: thermoPulse 0.55s ease-out; }
+        .animate-shake { animation: shakeError 0.4s ease-in-out; }
+        .animate-slide-in { animation: slideIn 0.3s ease-out forwards; }
+
+        /* Navigation Tabs */
+        .tab-btn { transition: all 0.2s ease; border-bottom: 4px solid transparent; }
+        .tab-btn.active {
+            border-bottom-color: #0284c7;
+            color: #0369a1;
+            background-color: #f0f9ff;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Tap-to-Place SVG Drop Zones */
+        .drop-zone {
+            transition: all 0.2s ease;
+            border: 2px dashed #0284c7;
+            cursor: pointer;
+        }
+        .drop-zone:hover {
+            background-color: #e0f2fe;
+            border-color: #0369a1;
+            transform: scale(1.03);
+        }
+        .drop-zone.zone-locked {
+            border: 2px solid #c2410c;
+            background-color: #9a3412 !important;
+            color: #ffffff !important;
+            cursor: default;
+            transform: none;
+        }
+        .tap-chip {
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .tap-chip.selected {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+            border-color: #075985 !important;
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+        }
+        .tap-chip.used {
+            opacity: 0.35;
+            pointer-events: none;
+            text-decoration: line-through;
+        }
+
+        /* Fallback Process Sorter Cards */
+        .sort-card {
+            transition: all 0.18s ease;
+            user-select: none;
+        }
+        .sort-card.selected-swap {
+            border-color: #0284c7 !important;
+            background-color: #f0f9ff !important;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22);
+        }
+        .sort-card.locked-correct {
+            border-color: #ea580c !important;
+            background-color: #fff7ed !important;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen overflow-hidden" id="main-body">
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="fixed inset-0 z-50 homeo-bg flex flex-col items-center justify-center transition-opacity duration-700 p-4">
+        <!-- Ambient Thermal & Renal Icons -->
+        <div class="fixed inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute text-thermo-400 text-5xl animate-fluid-float" style="top:14%; left:11%; animation-delay: 0s;"><i class="ph-duotone ph-thermometer"></i></div>
+            <div class="absolute text-filtrate-400 text-6xl animate-fluid-float" style="top:18%; left:81%; animation-delay: 2s;"><i class="ph-duotone ph-drop"></i></div>
+            <div class="absolute text-thermo-500 text-4xl animate-fluid-float" style="top:75%; left:14%; animation-delay: 3.5s;"><i class="ph-duotone ph-scales"></i></div>
+            <div class="absolute text-filtrate-200 text-5xl animate-fluid-float" style="top:74%; left:82%; animation-delay: 1.5s;"><i class="ph-duotone ph-arrows-clockwise"></i></div>
+        </div>
+
+        <div class="relative z-10 text-center flex flex-col items-center max-w-3xl bg-renal-900/90 p-8 sm:p-10 rounded-3xl border-2 border-filtrate-500/60 shadow-[0_0_55px_rgba(14,165,233,0.28)] backdrop-blur-md">
+            <div class="bg-filtrate-500/15 p-4 rounded-2xl border border-filtrate-400/40 mb-4">
+                <i class="ph-duotone ph-thermometer text-6xl text-thermo-400"></i>
+            </div>
+            <h2 class="text-filtrate-200 font-bold tracking-widest uppercase text-xs sm:text-sm mb-2">OCR A A-Level Biology • Chapter 15 (Mod. 5.1.1 &amp; 5.1.2)</h2>
+            <h1 class="font-display text-4xl sm:text-6xl font-black text-white mb-4 tracking-tight">Homeostasis</h1>
+            <p class="text-thermo-100 font-bold tracking-widest uppercase text-xs sm:text-sm mb-6 bg-thermo-800/80 px-5 py-1.5 rounded-full border border-thermo-400/40 shadow-inner">Created by Mr Reeve</p>
+            <p class="text-sky-100/85 font-medium mb-8 text-base sm:text-lg max-w-xl leading-relaxed">
+                Master negative feedback, ectotherm &amp; endotherm thermoregulation, liver excretion &amp; the ornithine cycle, nephron osmoregulation, ADH, dialysis, and urine diagnostics.
+            </p>
+
+            <button onclick="enterApp()" class="bg-gradient-to-r from-filtrate-600 to-thermo-600 hover:from-filtrate-700 hover:to-thermo-700 text-white font-bold text-lg sm:text-xl py-4 px-10 rounded-full shadow-[0_0_25px_rgba(14,165,233,0.45)] transition-all transform hover:scale-105 hover:-translate-y-0.5 flex items-center gap-3 border border-filtrate-400/50">
+                <i class="ph-bold ph-scales text-2xl"></i> Start Homeostasis Lab
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN STICKY HEADER -->
+    <header class="bg-white shadow-md z-40 sticky top-0 border-b border-plasma-200 hidden" id="app-header">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-renal-900 p-2.5 rounded-xl text-thermo-400 shadow-inner border border-renal-700">
+                    <i class="ph-fill ph-thermometer text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg sm:text-xl text-renal-900 leading-tight">Homeostasis: Thermoregulation &amp; the Kidney</h1>
+                    <p class="text-filtrate-700 text-xs font-bold uppercase tracking-wider">OCR A A-Level Biology • Ch. 15</p>
+                </div>
+            </div>
+
+            <!-- Gamified Equilibrium Streak Counter -->
+            <div id="streak-container" class="bg-plasma-50 border border-plasma-200 px-4 py-1.5 rounded-full flex items-center gap-3 shadow-sm">
+                <span id="streak-icon" class="text-2xl text-filtrate-600 inline-flex items-center justify-center transition-transform duration-200">
+                    <i class="ph-fill ph-scales"></i>
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-renal-900 uppercase tracking-wide">
+                    Balance Streak: <span id="streak-counter" class="text-xl text-thermo-600 font-black ml-1 font-mono">0</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex overflow-x-auto bg-plasma-50 border-t border-plasma-200 shadow-inner">
+            <div class="max-w-7xl mx-auto w-full flex">
+                <button onclick="switchTab('match')" id="nav-match" class="tab-btn active flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-plasma-100">
+                    <i class="ph-bold ph-arrows-merge text-lg"></i> Mix &amp; Match
+                </button>
+                <button onclick="switchTab('quiz')" id="nav-quiz" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-plasma-100">
+                    <i class="ph-bold ph-list-checks text-lg"></i> Knowledge Quiz
+                </button>
+                <button onclick="switchTab('long')" id="nav-long" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-plasma-100">
+                    <i class="ph-bold ph-pen-nib text-lg"></i> 6-Mark Questions
+                </button>
+                <button onclick="switchTab('lab')" id="nav-lab" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-plasma-100">
+                    <i class="ph-bold ph-drop text-lg"></i> Nephron &amp; Thermo Lab
+                </button>
+                <button onclick="switchTab('resources')" id="nav-resources" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-plasma-100">
+                    <i class="ph-bold ph-flask text-lg"></i> Exam Prep &amp; PAG 2
+                </button>
+                <button onclick="switchTab('dash')" id="nav-dash" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-plasma-100">
+                    <i class="ph-bold ph-chart-polar text-lg"></i> Dashboard
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-6xl mx-auto w-full p-4 sm:p-6 pb-24 hidden relative" id="main-content">
+
+        <!-- TAB 1: MIX & MATCH (18 Marks) -->
+        <div id="tab-match" class="tab-content active animate-slide-in">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-plasma-200">
+                <div class="mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-plasma-200 pb-4">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-renal-900 flex items-center gap-2">
+                            <i class="ph-fill ph-arrows-merge text-filtrate-600"></i> Key Terminology
+                        </h2>
+                        <p class="text-slate-500 text-sm mt-1">Match the OCR A Chapter 15 terms to their exact definitions. (Round <span id="match-round" class="font-bold text-filtrate-700">1</span> of 3)</p>
+                    </div>
+                    <div class="font-bold text-renal-900 bg-plasma-50 border border-plasma-200 px-4 py-2 rounded-xl self-start sm:self-auto">
+                        Score: <span id="match-score" class="text-filtrate-600 font-mono">0</span> / 18
+                    </div>
+                </div>
+
+                <div id="match-complete" class="hidden text-center py-12 bg-balance-50 border border-balance-500 rounded-2xl text-balance-800">
+                    <i class="ph-fill ph-check-circle text-6xl mb-3 text-balance-600"></i>
+                    <h3 class="font-display text-2xl font-bold">Terminology Mastered!</h3>
+                    <p class="text-balance-700 text-sm mt-1">All 18 Homeostasis, Thermoregulation &amp; Excretion definitions matched accurately.</p>
+                </div>
+
+                <div id="match-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-3" id="match-col-q"></div>
+                    <div class="space-y-3" id="match-col-a"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: KNOWLEDGE QUIZ (30 Marks) -->
+        <div id="tab-quiz" class="tab-content animate-slide-in">
+            <div class="max-w-3xl mx-auto bg-renal-900 p-6 sm:p-8 rounded-2xl shadow-xl text-white border-2 border-filtrate-500/50">
+                <div class="mb-6 flex justify-between items-end border-b border-renal-700 pb-4">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold flex items-center gap-2 text-filtrate-400">
+                            <i class="ph-fill ph-list-checks"></i> Knowledge Quiz
+                        </h2>
+                        <p class="text-sky-100/80 text-sm mt-1">Mastery Loop: missed questions return at the end until you achieve 30/30.</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-thermo-400 font-bold uppercase tracking-wider">Mastered</div>
+                        <div class="text-3xl font-black text-white font-mono" id="quiz-progress">0 / 30</div>
+                    </div>
+                </div>
+
+                <div id="quiz-complete" class="hidden text-center py-10">
+                    <i class="ph-fill ph-seal-check text-7xl text-filtrate-400 mb-4 animate-bounce"></i>
+                    <h3 class="font-display text-3xl font-bold mb-2">100% Quiz Mastery!</h3>
+                    <p class="text-sky-100/80">You conquered all 30 Chapter 15 Homeostasis &amp; Kidney questions.</p>
+                </div>
+
+                <div id="quiz-container">
+                    <div id="quiz-retry-badge" class="hidden inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-thermo-500/20 text-thermo-200 border border-thermo-400/40 px-3 py-1 rounded-full mb-4">
+                        <i class="ph-bold ph-arrows-clockwise"></i> Retry Queue Review
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold mb-6 leading-relaxed" id="quiz-question">Loading...</h3>
+                    <div class="space-y-3" id="quiz-options"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: 6-MARK QUESTIONS (36 Marks) -->
+        <div id="tab-long" class="tab-content animate-slide-in">
+            <div class="mb-6 border-b border-plasma-200 pb-4 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-renal-900 flex items-center gap-2">
+                        <i class="ph-fill ph-pen-nib text-filtrate-600"></i> 6-Mark Extended Response
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1">Write your answer, reveal the leveled OCR A model answers, and self-assess (0–6 marks).</p>
+                </div>
+                <div class="font-bold text-renal-900 bg-white border border-plasma-200 px-4 py-2 rounded-xl self-start sm:self-auto">
+                    Score: <span id="long-score-live" class="text-filtrate-600 font-mono">0</span> / 36
+                </div>
+            </div>
+            <div id="long-list" class="space-y-8"></div>
+        </div>
+
+        <!-- TAB 4: INTERACTIVE NEPHRON & THERMOREGULATION LAB (10 Marks — Dual Mode) -->
+        <div id="tab-lab" class="tab-content animate-slide-in">
+            <div class="mb-5 border-b border-plasma-200 pb-4 flex flex-col md:flex-row md:justify-between md:items-end gap-3">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-renal-900 flex items-center gap-2">
+                        <i class="ph-fill ph-drop text-filtrate-600"></i> Nephron &amp; Thermoregulation Lab
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1" id="lab-subtitle">Tap a label from the bank, then tap the matching drop zone on the physiological diagram. (2 diagrams × 5 marks)</p>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap">
+                    <button onclick="toggleLabMode()" id="lab-mode-toggle" class="bg-plasma-200 hover:bg-plasma-300 text-renal-900 font-bold text-xs px-3.5 py-2.5 rounded-xl transition-colors flex items-center gap-1.5">
+                        <i class="ph-bold ph-swap"></i> Switch to Process Sorter
+                    </button>
+                    <div class="font-bold text-renal-900 bg-white border border-plasma-200 px-4 py-2 rounded-xl">
+                        Score: <span id="lab-score" class="text-filtrate-600 font-mono">0</span> / 10
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE A: TAP-TO-PLACE PHYSIOLOGICAL DIAGRAMS (Default) -->
+            <div id="lab-mode-diagram">
+                <div class="flex gap-3 mb-5">
+                    <button onclick="showSvgSlide(0)" id="svg-tab-0" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-filtrate-600 bg-filtrate-600 text-white shadow-sm transition-all">
+                        Diagram 1: The Kidney Nephron &amp; Countercurrent Multiplier (5 Marks)
+                    </button>
+                    <button onclick="showSvgSlide(1)" id="svg-tab-1" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-plasma-200 bg-white text-slate-700 hover:border-filtrate-500 transition-all">
+                        Diagram 2: Endotherm Thermoregulation &amp; ADH Control (5 Marks)
+                    </button>
+                </div>
+
+                <!-- SVG Slide 1: Kidney Nephron & Renal Cortex / Medulla -->
+                <div id="svg-slide-0" class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-plasma-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-renal-900">Diagram 1: Structure &amp; Function of a Mammalian Nephron</h3>
+                        <button onclick="showSvgSlide(1)" class="bg-filtrate-600 hover:bg-filtrate-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1">
+                            Next Diagram <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row gap-6">
+                        <div class="flex-1 bg-plasma-50 rounded-2xl border border-plasma-200 relative h-96 overflow-hidden">
+                            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 380" preserveAspectRatio="none">
+                                <!-- Cortex (Top Half) vs Medulla (Bottom Half) -->
+                                <rect x="0" y="0" width="600" height="178" fill="#f0f9ff" />
+                                <rect x="0" y="178" width="600" height="202" fill="#fff7ed" />
+                                <line x1="0" y1="178" x2="600" y2="178" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="2" />
+                                <text x="14" y="22" font-size="11" font-weight="800" fill="#0369a1">RENAL CORTEX</text>
+                                <text x="14" y="366" font-size="11" font-weight="800" fill="#c2410c">RENAL MEDULLA (LOW Ψ SALT GRADIENT ↓)</text>
+
+                                <!-- Bowman's Capsule & Glomerulus (Left Cortex) -->
+                                <path d="M 105 92 A 36 36 0 1 0 105 148" fill="#e0f2fe" stroke="#0284c7" stroke-width="5" />
+                                <circle cx="98" cy="120" r="18" fill="#ef4444" opacity="0.85" stroke="#991b1b" stroke-width="2" />
+                                <!-- Afferent (wider) & Efferent (narrower) arterioles -->
+                                <line x1="42" y1="95" x2="84" y2="112" stroke="#dc2626" stroke-width="7" />
+                                <line x1="42" y1="142" x2="84" y2="128" stroke="#dc2626" stroke-width="3.5" />
+
+                                <!-- Proximal Convoluted Tubule (PCT) -->
+                                <path d="M 106 144 Q 140 165 168 124 Q 192 84 224 128 Q 246 158 265 178" fill="none" stroke="#0284c7" stroke-width="11" stroke-linecap="round" />
+
+                                <!-- Loop of Henle (Descending & Ascending Limbs into Medulla) -->
+                                <path d="M 265 178 L 265 304 Q 265 332 308 332 Q 350 332 350 304 L 350 178" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="round" />
+                                <!-- Water out arrow on Descending; Na+/Cl- out arrow on Ascending -->
+                                <text x="235" y="255" text-anchor="end" font-size="10" font-weight="800" fill="#0369a1">H₂O ←</text>
+                                <text x="364" y="255" font-size="10" font-weight="800" fill="#c2410c">→ Na⁺/Cl⁻</text>
+
+                                <!-- Distal Convoluted Tubule (DCT) -->
+                                <path d="M 350 178 Q 378 96 420 128 Q 452 152 486 112" fill="none" stroke="#059669" stroke-width="10" stroke-linecap="round" />
+
+                                <!-- Collecting Duct (Vertical Right) -->
+                                <line x1="490" y1="96" x2="490" y2="342" stroke="#0e1d2e" stroke-width="14" stroke-linecap="round" />
+                                <line x1="490" y1="96" x2="490" y2="342" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
+                                <text x="510" y="255" font-size="10" font-weight="800" fill="#075985">H₂O →</text>
+                            </svg>
+
+                            <!-- 5 Clickable Drop Zones (Staggered Perimeter — zero overlap) -->
+                            <div class="drop-zone absolute top-[8%] left-[4%] w-32 bg-white/95 p-1.5 text-[10px] text-center font-bold text-crimson-600 rounded-lg shadow" onclick="handleSvgZoneClick(1, this)">Zone 1 (Capsule &amp; ball)</div>
+                            <div class="drop-zone absolute top-[8%] left-[31%] w-32 bg-white/95 p-1.5 text-[10px] text-center font-bold text-filtrate-800 rounded-lg shadow" onclick="handleSvgZoneClick(2, this)">Zone 2 (First coil)</div>
+                            <div class="drop-zone absolute bottom-[14%] left-[4%] w-36 bg-white/95 p-1.5 text-[10px] text-center font-bold text-filtrate-800 rounded-lg shadow" onclick="handleSvgZoneClick(3, this)">Zone 3 (Downward limb)</div>
+                            <div class="drop-zone absolute bottom-[14%] left-[41%] w-36 bg-white/95 p-1.5 text-[10px] text-center font-bold text-thermo-800 rounded-lg shadow" onclick="handleSvgZoneClick(4, this)">Zone 4 (Upward limb)</div>
+                            <div class="drop-zone absolute top-[8%] right-[3%] w-36 bg-white/95 p-1.5 text-[10px] text-center font-bold text-renal-900 rounded-lg shadow" onclick="handleSvgZoneClick(5, this)">Zone 5 (Right vertical)</div>
+                        </div>
+
+                        <!-- Label Bank 1 -->
+                        <div class="w-full lg:w-1/3 flex flex-col gap-2.5" id="svg-bank-0">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Diagram 1 Label Bank:</p>
+                            <div class="tap-chip bg-renal-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-renal-700" data-id="4" onclick="handleSvgChipClick(4, this)">Ascending limb (impermeable to H₂O; pumps Na⁺/Cl⁻ out)</div>
+                            <div class="tap-chip bg-renal-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-renal-700" data-id="1" onclick="handleSvgChipClick(1, this)">Bowman's capsule &amp; glomerulus (high-pressure ultrafiltration)</div>
+                            <div class="tap-chip bg-renal-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-renal-700" data-id="5" onclick="handleSvgChipClick(5, this)">Collecting duct (ADH inserts aquaporins for final water uptake)</div>
+                            <div class="tap-chip bg-renal-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-renal-700" data-id="2" onclick="handleSvgChipClick(2, this)">Proximal convoluted tubule (100% glucose &amp; amino acid uptake)</div>
+                            <div class="tap-chip bg-renal-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-renal-700" data-id="3" onclick="handleSvgChipClick(3, this)">Descending limb (water-permeable; H₂O leaves by osmosis)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SVG Slide 2: Thermoregulation & Osmoregulation Control Panel -->
+                <div id="svg-slide-1" class="hidden bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-plasma-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-renal-900">Diagram 2: Hypothalamic Thermoregulation &amp; Osmoregulation</h3>
+                        <button onclick="showSvgSlide(0)" class="bg-plasma-200 hover:bg-plasma-300 text-renal-900 px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1">
+                            <i class="ph-bold ph-arrow-left"></i> Back
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row gap-6">
+                        <div class="flex-1 bg-plasma-50 rounded-2xl border border-plasma-200 relative h-96 overflow-hidden">
+                            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 380" preserveAspectRatio="none">
+                                <!-- Top Row: Endotherm Thermoregulation (Too Hot vs Too Cold) -->
+                                <rect x="16" y="18" width="276" height="162" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5" />
+                                <text x="154" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">CORE TEMP RISES (&gt;37°C)</text>
+                                <text x="154" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c">Heat Loss Centre (Hypothalamus)</text>
+
+                                <rect x="308" y="18" width="276" height="162" rx="16" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.5" />
+                                <text x="446" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#075985">CORE TEMP FALLS (&lt;37°C)</text>
+                                <text x="446" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Heat Gain Centre (Hypothalamus)</text>
+
+                                <!-- Bottom Row: Osmoregulation & Ectotherm Strategy -->
+                                <rect x="16" y="198" width="180" height="164" rx="16" fill="#ffffff" stroke="#059669" stroke-width="2.5" />
+                                <text x="106" y="222" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">ECTOTHERM CONTROL</text>
+                                <text x="106" y="240" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">e.g. Desert Lizard</text>
+
+                                <rect x="210" y="198" width="180" height="164" rx="16" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+                                <text x="300" y="222" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">LOW BLOOD Ψ</text>
+                                <text x="300" y="240" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">Dehydrated / Sweating</text>
+
+                                <rect x="404" y="198" width="180" height="164" rx="16" fill="#ffffff" stroke="#ea580c" stroke-width="2.5" />
+                                <text x="494" y="222" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a3412">HIGH BLOOD Ψ</text>
+                                <text x="494" y="240" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">Excess Water Intake</text>
+                            </svg>
+
+                            <!-- 5 Clickable Drop Zones -->
+                            <div class="drop-zone absolute top-[21%] left-[5%] w-[42%] bg-white/95 p-2 text-[10px] text-center font-bold text-thermo-800 rounded-xl shadow" onclick="handleSvgZoneClick(6, this)">Zone 6 (Cooling response)</div>
+                            <div class="drop-zone absolute top-[21%] right-[5%] w-[42%] bg-white/95 p-2 text-[10px] text-center font-bold text-filtrate-800 rounded-xl shadow" onclick="handleSvgZoneClick(7, this)">Zone 7 (Warming response)</div>
+                            <div class="drop-zone absolute bottom-[8%] left-[4%] w-[27%] bg-white/95 p-1.5 text-[10px] text-center font-bold text-balance-800 rounded-xl shadow" onclick="handleSvgZoneClick(8, this)">Zone 8 (Behavioural)</div>
+                            <div class="drop-zone absolute bottom-[8%] left-[36.5%] w-[27%] bg-white/95 p-1.5 text-[10px] text-center font-bold text-filtrate-800 rounded-xl shadow" onclick="handleSvgZoneClick(9, this)">Zone 9 (More ADH)</div>
+                            <div class="drop-zone absolute bottom-[8%] right-[4%] w-[27%] bg-white/95 p-1.5 text-[10px] text-center font-bold text-thermo-800 rounded-xl shadow" onclick="handleSvgZoneClick(10, this)">Zone 10 (Less ADH)</div>
+                        </div>
+
+                        <!-- Label Bank 2 -->
+                        <div class="w-full lg:w-1/3 flex flex-col gap-2.5" id="svg-bank-1">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Diagram 2 Label Bank:</p>
+                            <div class="tap-chip bg-renal-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-renal-700" data-id="9" onclick="handleSvgChipClick(9, this)">Osmoreceptors shrink; posterior pituitary secretes ADH → concentrated urine</div>
+                            <div class="tap-chip bg-renal-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-renal-700" data-id="6" onclick="handleSvgChipClick(6, this)">Arteriolar vasodilation, sweating (latent heat) &amp; hairs flat</div>
+                            <div class="tap-chip bg-renal-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-renal-700" data-id="8" onclick="handleSvgChipClick(8, this)">Basking on warm rocks, burrowing in shade, altering posture</div>
+                            <div class="tap-chip bg-renal-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-renal-700" data-id="10" onclick="handleSvgChipClick(10, this)">Less ADH secreted; aquaporins withdrawn → large volume dilute urine</div>
+                            <div class="tap-chip bg-renal-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-renal-700" data-id="7" onclick="handleSvgChipClick(7, this)">Vasoconstriction, shivering (exothermic ATP), hairs raised</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE B: FALLBACK PROCESS SORTER (10 Marks: 2 x 5 Steps) -->
+            <div id="lab-mode-sorter" class="hidden">
+                <div class="flex gap-3 mb-5">
+                    <button onclick="showSorterStage(0)" id="sort-tab-0" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-filtrate-600 bg-filtrate-600 text-white shadow-sm transition-all">
+                        Stage 1: Nephron Filtration to Urine (5 Marks)
+                    </button>
+                    <button onclick="showSorterStage(1)" id="sort-tab-1" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-plasma-200 bg-white text-slate-700 hover:border-filtrate-500 transition-all">
+                        Stage 2: ADH &amp; Aquaporin Osmoregulation (5 Marks)
+                    </button>
+                </div>
+
+                <div id="sorter-stage-0" class="bg-white p-6 rounded-2xl shadow-sm border border-plasma-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-renal-900">Stage 1: Urine Formation Along the Mammalian Nephron</h3>
+                        <span id="sorter-badge-0" class="text-xs font-bold bg-plasma-100 text-slate-700 px-3 py-1 rounded-lg">0 / 5 Locked</span>
+                    </div>
+                    <div id="sorter-list-0" class="space-y-3 mb-5"></div>
+                    <div id="sorter-fb-0" class="hidden mb-4 p-3 rounded-xl text-sm font-semibold"></div>
+                    <div class="flex gap-3">
+                        <button onclick="checkSorterOrder(0)" id="sorter-check-0" class="bg-filtrate-600 hover:bg-filtrate-700 text-white font-bold py-3 px-6 rounded-xl shadow text-sm">Check Stage 1 Order</button>
+                        <button onclick="showSorterStage(1)" class="bg-plasma-100 hover:bg-plasma-200 text-renal-900 font-bold py-3 px-5 rounded-xl text-sm ml-auto">Next Stage <i class="ph-bold ph-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div id="sorter-stage-1" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-plasma-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-renal-900">Stage 2: How ADH Restores Low Blood Water Potential</h3>
+                        <span id="sorter-badge-1" class="text-xs font-bold bg-plasma-100 text-slate-700 px-3 py-1 rounded-lg">0 / 5 Locked</span>
+                    </div>
+                    <div id="sorter-list-1" class="space-y-3 mb-5"></div>
+                    <div id="sorter-fb-1" class="hidden mb-4 p-3 rounded-xl text-sm font-semibold"></div>
+                    <div class="flex gap-3">
+                        <button onclick="checkSorterOrder(1)" id="sorter-check-1" class="bg-thermo-600 hover:bg-thermo-700 text-white font-bold py-3 px-6 rounded-xl shadow text-sm">Check Stage 2 Order</button>
+                        <button onclick="showSorterStage(0)" class="bg-plasma-100 hover:bg-plasma-200 text-renal-900 font-bold py-3 px-5 rounded-xl text-sm ml-auto"><i class="ph-bold ph-arrow-left"></i> Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: EXAM PREP, PAG 2 & CLINICAL GUIDES -->
+        <div id="tab-resources" class="tab-content animate-slide-in">
+            <div class="mb-6 border-b border-plasma-200 pb-4">
+                <h2 class="font-display text-2xl font-bold text-renal-900 flex items-center gap-2">
+                    <i class="ph-fill ph-flask text-filtrate-600"></i> Exam Prep, PAG 2 &amp; Clinical Guides
+                </h2>
+                <p id="resources-intro" class="text-slate-500 text-sm mt-1">Complete your reflection action plan to unlock external revision links, liver &amp; ornithine cycle guides, dialysis comparisons, and PAG 2 kidney dissection reminders (up to +6 bonus marks).</p>
+            </div>
+
+            <!-- Action Plan Gate -->
+            <div id="action-plan-section" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-plasma-200 mb-6">
+                <h3 class="font-display text-xl font-bold text-renal-900 mb-2">Identify how you will improve your score:</h3>
+                <p class="text-sm text-slate-500 mb-6">Select at least two meaningful next steps (+3 bonus marks per valid action, capped at +6 marks so your total is out of 100).</p>
+
+                <div class="space-y-4 mb-6">
+                    <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-plasma-50">
+                        <input type="checkbox" id="chk-pastPapers" onchange="toggleAction('pastPapers')" class="w-5 h-5 accent-filtrate-600 rounded">
+                        <span class="font-medium text-slate-800">Complete OCR A Module 5.1.1 &amp; 5.1.2 Homeostasis &amp; Excretion past papers</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-plasma-50">
+                        <input type="checkbox" id="chk-rewatchPAGs" onchange="toggleAction('rewatchPAGs')" class="w-5 h-5 accent-filtrate-600 rounded">
+                        <span class="font-medium text-slate-800">Review PAG 2 (Kidney Dissection), Loop of Henle countercurrent &amp; dialysis diagrams</span>
+                    </label>
+
+                    <div class="p-2 rounded-lg hover:bg-plasma-50">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-flashcards" onchange="toggleAction('flashcards')" class="w-5 h-5 accent-filtrate-600 rounded">
+                            <span class="font-medium text-slate-800">Create flashcards based on a weak 6-mark question</span>
+                        </label>
+                        <div id="input-flashcards" class="hidden ml-8 mt-2">
+                            <input type="text" id="val-flashcards" placeholder="Which 6-mark topic was weakest?" class="w-full sm:w-2/3 p-2.5 border border-plasma-300 rounded-lg outline-none focus:border-filtrate-600 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="p-2 rounded-lg hover:bg-plasma-50">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-glossary" onchange="toggleAction('glossary')" class="w-5 h-5 accent-filtrate-600 rounded">
+                            <span class="font-medium text-slate-800">Write a glossary of key thermoregulation &amp; kidney terms</span>
+                        </label>
+                        <div id="input-glossary" class="hidden ml-8 mt-2">
+                            <input type="text" id="val-glossary" placeholder="Name 3 words you struggled with (e.g., podocyte, ornithine, aquaporin)..." class="w-full sm:w-2/3 p-2.5 border border-plasma-300 rounded-lg outline-none focus:border-filtrate-600 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="p-2 rounded-lg hover:bg-plasma-50">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-copyWork" onchange="toggleAction('copyWork')" class="w-5 h-5 accent-filtrate-600 rounded">
+                            <span class="font-medium text-slate-800">Copy up missed class notes</span>
+                        </label>
+                        <div id="input-copyWork" class="hidden ml-8 mt-2 flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="val-copyWho" placeholder="Who will you copy from?" class="w-full sm:w-1/3 p-2.5 border border-plasma-300 rounded-lg outline-none focus:border-filtrate-600 text-sm">
+                            <input type="date" id="val-copyDate" class="w-full sm:w-1/3 p-2.5 border border-plasma-300 rounded-lg outline-none focus:border-filtrate-600 text-sm text-slate-600">
+                        </div>
+                    </div>
+
+                    <div class="p-2 rounded-lg hover:bg-plasma-50">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-seeTeacher" onchange="toggleAction('seeTeacher')" class="w-5 h-5 accent-filtrate-600 rounded">
+                            <span class="font-medium text-slate-800">Approach my teacher independently for help</span>
+                        </label>
+                        <div id="input-seeTeacher" class="hidden ml-8 mt-2">
+                            <input type="date" id="val-seeTeacher" class="w-full sm:w-1/3 p-2.5 border border-plasma-300 rounded-lg outline-none focus:border-filtrate-600 text-sm text-slate-600">
+                        </div>
+                    </div>
+
+                    <label class="flex items-center gap-3 cursor-pointer mt-4 pt-4 border-t border-plasma-200 p-2">
+                        <input type="checkbox" id="chk-none" onchange="toggleAction('none')" class="w-5 h-5 accent-crimson-600 rounded">
+                        <span class="font-bold text-slate-500">None of the above</span>
+                    </label>
+                </div>
+
+                <button onclick="submitActionPlan()" class="bg-filtrate-600 hover:bg-filtrate-700 text-white font-bold py-3.5 px-7 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+                    Submit Action Plan &amp; Unlock Resources <i class="ph-bold ph-lock-open"></i>
+                </button>
+            </div>
+
+            <!-- Unlocked Resource Grid -->
+            <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+                <!-- PMT Module 5 -->
+                <a href="https://www.physicsandmathstutor.com/biology-revision/a-level-ocr-a/module-5/" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-2xl border-2 border-plasma-200 hover:border-filtrate-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-filtrate-50 p-4 rounded-full mb-4 text-filtrate-600 group-hover:scale-110 transition-transform"><i class="ph-fill ph-exam text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-renal-900">Physics &amp; Maths Tutor</h3>
+                    <p class="text-sm text-slate-500 mb-4">Official OCR A Module 5.1.1 &amp; 5.1.2 Homeostasis, Thermoregulation &amp; Kidney past papers.</p>
+                    <span class="text-filtrate-700 font-bold text-sm uppercase tracking-wider flex items-center gap-1 mt-auto">Open Resource <i class="ph-bold ph-arrow-up-right"></i></span>
+                </a>
+
+                <!-- Bozeman Science: Osmoregulation & Feedback -->
+                <a href="https://www.youtube.com/watch?v=qfWx8msgHqM" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-2xl border-2 border-plasma-200 hover:border-crimson-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-red-50 p-4 rounded-full mb-4 text-crimson-600 group-hover:scale-110 transition-transform"><i class="ph-fill ph-youtube-logo text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-renal-900">Bozeman Science</h3>
+                    <p class="text-sm text-slate-500 mb-4">Clear video walkthrough of osmoregulation, nephrons, Loop of Henle, and ADH control.</p>
+                    <span class="text-crimson-600 font-bold text-sm uppercase tracking-wider flex items-center gap-1 mt-auto">Watch Video <i class="ph-bold ph-arrow-up-right"></i></span>
+                </a>
+
+                <!-- Freesciencelessons -->
+                <a href="https://www.youtube.com/results?search_query=freesciencelessons+a+level+biology+homeostasis+thermoregulation+liver+kidney+nephron+adh" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-2xl border-2 border-plasma-200 hover:border-thermo-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-thermo-50 p-4 rounded-full mb-4 text-thermo-600 group-hover:scale-110 transition-transform"><i class="ph-fill ph-video text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-renal-900">FSL: Homeostasis &amp; Kidney</h3>
+                    <p class="text-sm text-slate-500 mb-4">Concise A-Level revision videos on thermoregulation, liver histology, nephrons, and dialysis.</p>
+                    <span class="text-thermo-700 font-bold text-sm uppercase tracking-wider flex items-center gap-1 mt-auto">Watch Videos <i class="ph-bold ph-arrow-up-right"></i></span>
+                </a>
+
+                <!-- Liver & Ornithine Cycle Modal Trigger -->
+                <div class="bg-white p-6 rounded-2xl border-2 border-plasma-200 hover:border-filtrate-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-filtrate-50 p-4 rounded-full mb-4 text-filtrate-700 group-hover:scale-110 transition-transform"><i class="ph-fill ph-arrows-clockwise text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-renal-900">Excretion Guide:<br>Liver &amp; Ornithine Cycle</h3>
+                    <p class="text-sm text-slate-500 mb-4">Hepatic lobules, sinusoids, Kupffer cells, deamination, urea synthesis, and detoxification.</p>
+                    <button onclick="openModal('modal-liver')" class="mt-auto text-white bg-filtrate-600 hover:bg-filtrate-700 py-2.5 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 w-full transition-colors">
+                        <i class="ph-bold ph-book-open"></i> Read Liver Guide
+                    </button>
+                </div>
+
+                <!-- Kidney Failure, Dialysis & Transplants Modal Trigger -->
+                <div class="bg-white p-6 rounded-2xl border-2 border-plasma-200 hover:border-thermo-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-thermo-50 p-4 rounded-full mb-4 text-thermo-600 group-hover:scale-110 transition-transform"><i class="ph-fill ph-first-aid-kit text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-renal-900">Clinical Guide:<br>Dialysis &amp; Transplants</h3>
+                    <p class="text-sm text-slate-500 mb-4">GFR diagnosis, haemodialysis vs peritoneal dialysis, and kidney transplant evaluation.</p>
+                    <button onclick="openModal('modal-dialysis')" class="mt-auto text-white bg-thermo-600 hover:bg-thermo-700 py-2.5 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 w-full transition-colors">
+                        <i class="ph-bold ph-book-open"></i> Read Clinical Guide
+                    </button>
+                </div>
+
+                <!-- PAG 2 Kidney Dissection & Urine Tests Modal Trigger -->
+                <div class="bg-white p-6 rounded-2xl border-2 border-plasma-200 hover:border-renal-900 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-plasma-100 p-4 rounded-full mb-4 text-renal-900 group-hover:scale-110 transition-transform"><i class="ph-fill ph-test-tube text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-renal-900">PAG 2 &amp; Diagnostics:<br>Kidney &amp; Urine Tests</h3>
+                    <p class="text-sm text-slate-500 mb-4">Kidney dissection zones, hCG monoclonal antibody pregnancy strips, and GC-MS steroid tests.</p>
+                    <button onclick="openModal('modal-pag2')" class="mt-auto text-white bg-renal-900 hover:bg-renal-800 py-2.5 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 w-full transition-colors">
+                        <i class="ph-bold ph-book-open"></i> Read PAG 2 Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: DASHBOARD & REPORT GENERATOR -->
+        <div id="tab-dash" class="tab-content animate-slide-in">
+            <div class="max-w-3xl mx-auto bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-plasma-200 relative overflow-hidden">
+                <i class="ph-duotone ph-thermometer text-[15rem] absolute -top-10 -right-10 text-plasma-100 pointer-events-none"></i>
+
+                <h2 class="font-display text-3xl font-bold text-renal-900 mb-2 relative z-10">Revision Dashboard</h2>
+                <p class="text-sm text-slate-500 mb-8 border-b border-plasma-200 pb-4 relative z-10">Core sections total 94 marks. Completing 2 reflection actions in Exam Prep adds +6 bonus marks for a total out of 100.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 relative z-10">
+                    <div class="bg-plasma-50 p-5 rounded-2xl border border-plasma-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-arrows-merge text-filtrate-600 text-lg"></i> Mix &amp; Match
+                        </div>
+                        <div class="text-3xl font-black text-renal-900 font-mono"><span id="dash-match">0</span> <span class="text-lg text-slate-400 font-medium">/ 18</span></div>
+                    </div>
+                    <div class="bg-plasma-50 p-5 rounded-2xl border border-plasma-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-list-checks text-thermo-600 text-lg"></i> Knowledge Quiz
+                        </div>
+                        <div class="text-3xl font-black text-renal-900 font-mono"><span id="dash-quiz">0</span> <span class="text-lg text-slate-400 font-medium">/ 30</span></div>
+                    </div>
+                    <div class="bg-plasma-50 p-5 rounded-2xl border border-plasma-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-pen-nib text-filtrate-700 text-lg"></i> 6-Mark Questions
+                        </div>
+                        <div class="text-3xl font-black text-renal-900 font-mono"><span id="dash-long">0</span> <span class="text-lg text-slate-400 font-medium">/ 36</span></div>
+                    </div>
+                    <div class="bg-plasma-50 p-5 rounded-2xl border border-plasma-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-drop text-thermo-700 text-lg"></i> Nephron &amp; Thermo Lab
+                        </div>
+                        <div class="text-3xl font-black text-renal-900 font-mono"><span id="dash-lab">0</span> <span class="text-lg text-slate-400 font-medium">/ 10</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-balance-50 border border-balance-200 rounded-2xl p-4 mb-8 flex items-center justify-between relative z-10">
+                    <div class="flex items-center gap-2 text-sm font-bold text-balance-800">
+                        <i class="ph-fill ph-sparkle text-filtrate-600 text-xl"></i> Reflection Action Plan Bonus
+                    </div>
+                    <div class="text-xl font-black text-balance-700 font-mono">+<span id="dash-bonus">0</span> <span class="text-sm font-semibold text-balance-600">/ 6</span></div>
+                </div>
+
+                <button onclick="openModal('name-modal')" class="w-full bg-gradient-to-r from-filtrate-600 to-thermo-600 hover:from-filtrate-700 hover:to-thermo-700 text-white font-bold uppercase tracking-widest py-4 rounded-xl shadow-lg transition-transform transform hover:-translate-y-0.5 text-base sm:text-lg flex justify-center items-center gap-3 relative z-10">
+                    <i class="ph-bold ph-printer text-2xl"></i> Generate Mark Report
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- NAME VERIFICATION MODAL -->
+    <div id="name-modal" class="fixed inset-0 bg-renal-950/80 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-8 rounded-2xl max-w-sm w-full shadow-2xl relative border-t-8 border-filtrate-600 animate-slide-in text-center">
+            <i class="ph-fill ph-student text-5xl text-renal-900 mb-2"></i>
+            <h2 class="font-display text-2xl font-bold text-renal-900 mb-2">Student Verification</h2>
+            <p class="text-slate-500 font-medium mb-5 text-sm">Enter your full name for the official screenshot report.</p>
+            <input type="text" id="student-name-input" class="w-full p-3 border-2 rounded-xl outline-none transition-colors border-plasma-200 focus:border-filtrate-600 mb-2 bg-plasma-50 text-center font-bold text-lg text-renal-900" placeholder="Your Name">
+            <p id="name-error" class="text-xs font-bold text-crimson-600 mb-4 hidden">Please enter your name before generating the report.</p>
+            <button onclick="generateScorecard()" class="w-full py-3 bg-filtrate-600 hover:bg-filtrate-700 text-white rounded-xl transition-colors font-bold shadow-md mt-2">Generate Report</button>
+            <button onclick="closeModals()" class="mt-3 text-sm text-slate-400 hover:text-slate-600 font-medium">Cancel</button>
+        </div>
+    </div>
+
+    <!-- SCORECARD REPORT MODAL -->
+    <div id="scorecard-modal" class="fixed inset-0 bg-renal-950/90 z-[60] hidden items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl max-w-md w-full shadow-[0_0_50px_rgba(14,165,233,0.3)] relative border-4 border-filtrate-500 max-h-[95vh] overflow-y-auto animate-slide-in">
+            <button onclick="closeModals()" class="absolute top-4 right-4 text-slate-400 hover:text-crimson-600 transition-colors">
+                <i class="ph-fill ph-x-circle text-3xl"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="animate-thermo-pulse inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-filtrate-50 text-filtrate-600 mb-2 border border-filtrate-200">
+                    <i class="ph-fill ph-thermometer text-4xl"></i>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-renal-900 leading-tight">Homeostasis:<br>Thermoregulation &amp; Kidney</h2>
+                <p class="text-filtrate-700 font-bold mt-1 uppercase tracking-widest text-xs">OCR A A-Level Biology • Ch. 15 Mark Report</p>
+            </div>
+
+            <div class="bg-plasma-50 p-5 rounded-2xl border border-plasma-200 mb-5">
+                <div class="flex justify-between items-center border-b border-plasma-200 pb-3 mb-3">
+                    <span class="text-slate-500 font-bold uppercase tracking-wider text-xs">Student</span>
+                    <span class="font-bold text-renal-900 text-base" id="sc-name"></span>
+                </div>
+
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-slate-600 font-medium">Mix &amp; Match</span>
+                        <span class="font-bold text-renal-900 font-mono"><span id="sc-match">0</span> <span class="text-slate-400">/ 18</span></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-600 font-medium">Knowledge Quiz</span>
+                        <span class="font-bold text-renal-900 font-mono"><span id="sc-quiz">0</span> <span class="text-slate-400">/ 30</span></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-600 font-medium">Nephron &amp; Thermo Lab</span>
+                        <span class="font-bold text-renal-900 font-mono"><span id="sc-lab">0</span> <span class="text-slate-400">/ 10</span></span>
+                    </div>
+                    <div class="flex justify-between border-b border-plasma-200 pb-3">
+                        <span class="text-slate-600 font-medium">6-Mark Questions</span>
+                        <span class="font-bold text-renal-900 font-mono"><span id="sc-long">0</span> <span class="text-slate-400">/ 36</span></span>
+                    </div>
+                </div>
+
+                <!-- Action Plan Breakdown -->
+                <div class="pt-3 border-b border-plasma-200 pb-3">
+                    <div class="flex justify-between items-center text-sm mb-2">
+                        <span class="text-balance-800 font-bold">What to Do Next:</span>
+                        <span class="font-bold text-balance-700 bg-balance-50 px-2.5 py-0.5 rounded-md text-xs border border-balance-200">+<span id="sc-bonus">0</span> / 6 Bonus</span>
+                    </div>
+                    <div id="sc-action-list" class="text-xs text-slate-600 space-y-1 bg-white p-2.5 rounded-xl border border-plasma-200 max-h-28 overflow-y-auto"></div>
+                </div>
+
+                <div class="flex justify-between pt-4 items-center">
+                    <span class="font-display font-bold text-renal-900 uppercase text-base">Total Score:</span>
+                    <div class="text-right">
+                        <div class="font-black text-filtrate-600 text-3xl leading-none font-mono"><span id="sc-total">0</span> <span class="text-lg text-slate-400">/ 100</span></div>
+                        <div class="text-xs font-bold text-thermo-700 uppercase tracking-wider mt-1"><span id="sc-percent">0</span>% Mastery</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-500 font-medium">
+                <p class="font-bold text-renal-900 mb-1">Screenshot this report for Mr Reeve.</p>
+                <p id="sc-timestamp"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 1: LIVER HISTOLOGY, DEAMINATION & ORNITHINE CYCLE -->
+    <div id="modal-liver" class="fixed inset-0 bg-renal-950/80 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-6 rounded-2xl max-w-2xl w-full shadow-2xl relative border-t-8 border-filtrate-600 max-h-[90vh] overflow-y-auto animate-slide-in">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-display text-2xl font-bold text-renal-900 flex items-center gap-2"><i class="ph-fill ph-arrows-clockwise text-filtrate-600"></i> Liver Histology, Deamination &amp; Ornithine Cycle</h2>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-crimson-600"><i class="ph-bold ph-x text-2xl"></i></button>
+            </div>
+            <div class="text-sm text-slate-800 bg-plasma-50 p-5 rounded-xl border border-plasma-200 space-y-3">
+                <p><strong class="text-filtrate-800">Dual Blood Supply &amp; Lobules:</strong> Oxygenated blood enters via the <strong>hepatic artery</strong>; nutrient-rich blood from the gut enters via the <strong>hepatic portal vein</strong>. Inside cylindrical <strong>hepatic lobules</strong>, blood mixes in wide permeable channels called <strong>sinusoids</strong> lined by rows of cuboidal <strong>hepatocytes</strong> (rich in mitochondria, microvilli, Golgi) and drains into the <strong>central (intra-lobular) vein</strong> → hepatic vein. Specialised macrophages called <strong>Kupffer cells</strong> break down old erythrocytes (recycling iron and forming bilirubin in bile via bile canaliculi).</p>
+                <p><strong class="text-filtrate-800">Deamination &amp; Ornithine Cycle:</strong> Excess amino acids cannot be stored. Hepatocytes remove the toxic amine group (<strong>deamination</strong>) forming highly toxic soluble <strong>ammonia (NH₃)</strong> + an organic keto acid (respired or stored as glycogen/fat). In the <strong>ornithine cycle</strong> (powered by ATP), ammonia combines with CO₂ (2NH₃ + CO₂ → CO(NH₂)₂ + H₂O) to produce far less toxic, soluble <strong>urea</strong>, transported in blood plasma to the kidneys.</p>
+                <p><strong class="text-filtrate-800">Detoxification:</strong> Hepatocytes contain <strong>catalase</strong> (splits toxic H₂O₂ → H₂O + O₂) and <strong>ethanol dehydrogenase</strong> + <strong>ethanal dehydrogenase</strong> (oxidising alcohol → ethanal → ethanoate → acetyl CoA for respiration).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: KIDNEY FAILURE, DIALYSIS & TRANSPLANTS -->
+    <div id="modal-dialysis" class="fixed inset-0 bg-renal-950/80 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-6 rounded-2xl max-w-2xl w-full shadow-2xl relative border-t-8 border-thermo-600 max-h-[90vh] overflow-y-auto animate-slide-in">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-display text-2xl font-bold text-renal-900 flex items-center gap-2"><i class="ph-fill ph-first-aid-kit text-thermo-600"></i> Kidney Failure, Dialysis &amp; Transplants</h2>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-crimson-600"><i class="ph-bold ph-x text-2xl"></i></button>
+            </div>
+            <div class="text-sm text-slate-800 bg-plasma-50 p-5 rounded-xl border border-plasma-200 space-y-3">
+                <p><strong class="text-thermo-800">Diagnosis (GFR):</strong> Kidney function is assessed via <strong>Glomerular Filtration Rate (GFR)</strong> (estimated from blood creatinine levels, age, sex, and mass). Low GFR (&lt;15 cm³ min⁻¹) signals kidney failure (causes: diabetes mellitus, hypertension, autoimmune attack, infection).</p>
+                <p><strong class="text-thermo-800">Haemodialysis:</strong> Patient's blood flows through a machine lined with a <strong>partially permeable dialysis membrane</strong> bathed in dialysis fluid flowing in <strong>countercurrent</strong> direction (maintaining steep concentration gradients). Dialysis fluid contains <em>zero urea</em> (maximises urea diffusion out), <em>normal blood glucose</em> (prevents net glucose loss), and <em>normal mineral ions</em> (restores electrolyte balance); <strong>heparin</strong> prevents clotting. Required ~3× per week for several hours in clinic/home with strict diet.</p>
+                <p><strong class="text-thermo-800">Peritoneal Dialysis:</strong> Dialysis fluid is introduced via a catheter into the patient's abdominal cavity; the body's own vascular <strong>peritoneum</strong> acts as the exchange membrane. More portable and continuous, but carries infection (peritonitis) risk.</p>
+                <p><strong class="text-thermo-800">Kidney Transplant:</strong> Donor kidney (matched by blood group &amp; tissue HLA antigens) is grafted into the lower abdomen. <em>Pros:</em> Freedom from dialysis/diet, cheaper long term, far better quality of life. <em>Cons:</em> Donor shortage, major surgery risk, lifelong <strong>immunosuppressant drugs</strong> (increasing infection risk), and average graft lifespan ~10–15 years.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: PAG 2 KIDNEY DISSECTION & URINE DIAGNOSTICS -->
+    <div id="modal-pag2" class="fixed inset-0 bg-renal-950/80 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-6 rounded-2xl max-w-2xl w-full shadow-2xl relative border-t-8 border-renal-900 max-h-[90vh] overflow-y-auto animate-slide-in">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-display text-2xl font-bold text-renal-900 flex items-center gap-2"><i class="ph-fill ph-test-tube text-renal-900"></i> PAG 2 Kidney Dissection &amp; Urine Diagnostics</h2>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-crimson-600"><i class="ph-bold ph-x text-2xl"></i></button>
+            </div>
+            <div class="text-sm text-slate-800 bg-plasma-50 p-5 rounded-xl border border-plasma-200 space-y-3">
+                <p><strong class="text-renal-900">PAG 2 Mammalian Kidney Dissection:</strong> Slice longitudinally with a sharp scalpel (cut away from body; disinfect with 1% Virkon) to reveal three distinct regions: (1) tough outer fibrous capsule and darker outer <strong>cortex</strong> (contains Bowman's capsules, glomeruli, PCT, DCT); (2) paler inner striated <strong>medulla</strong> arranged in renal pyramids (contains Loops of Henle &amp; collecting ducts); (3) pale funnel-shaped central <strong>renal pelvis</strong> leading directly into the <strong>ureter</strong>.</p>
+                <p><strong class="text-renal-900">Pregnancy Testing (Monoclonal Antibodies):</strong> Early embryo placenta secretes small glycoprotein hormone <strong>hCG</strong>, filtered into urine. On a lateral-flow test strip: (1) urine moves up wick and hCG binds <strong>mobile anti-hCG monoclonal antibodies tagged with blue/coloured beads</strong>; (2) complex reaches the <strong>test window</strong> where <strong>immobilised anti-hCG antibodies</strong> capture the complex → <em>coloured test line</em>; (3) excess free mobile antibodies continue to the <strong>control window</strong> and bind immobilised secondary antibodies → <em>control line confirms strip worked</em>.</p>
+                <p><strong class="text-renal-900">Anabolic Steroids &amp; Clinical Dipsticks:</strong> Urine is screened for banned performance-enhancing <strong>anabolic steroids</strong> using <strong>Gas Chromatography–Mass Spectrometry (GC-MS)</strong> (separates volatile compounds and matches exact molecular mass spectra). Dipsticks also flag <strong>glucose</strong> (diabetes), <strong>protein</strong> (damaged glomerular basement membrane), or <strong>blood/ketones</strong>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MR REEVE'S CLEAN HONESTY CHECK MODAL (Triggered when awarding 5 or 6 marks) -->
+    <div id="honesty-modal" class="fixed inset-0 bg-renal-950/85 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-7 sm:p-8 rounded-2xl max-w-md w-full shadow-2xl relative border-t-8 border-filtrate-500 animate-slide-in text-center">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-filtrate-50 text-filtrate-700 border border-filtrate-200 mb-3">
+                <i class="ph-fill ph-scales text-4xl"></i>
+            </div>
+            <h2 class="font-display text-2xl font-extrabold text-renal-900 mb-3">Honesty Check!</h2>
+            <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed bg-plasma-50 p-4 rounded-xl border border-plasma-200 mb-6">
+                "Are you being honest there? Re-read your answer with the mark scheme next to it. Check your terminology and order is correct. Don’t be over generous!"
+                <span class="block text-filtrate-700 font-bold mt-2 text-xs uppercase tracking-wider">— Mr Reeve</span>
+            </p>
+            <div class="flex flex-col gap-2.5">
+                <button onclick="confirmHonestyScore()" class="w-full py-3 bg-filtrate-600 hover:bg-filtrate-700 text-white rounded-xl transition-colors font-bold shadow-md text-sm sm:text-base">
+                    Yes, I checked — Award <span id="honesty-marks-label">5</span> Marks
+                </button>
+                <button onclick="closeModals()" class="w-full py-2.5 bg-plasma-100 hover:bg-plasma-200 text-renal-900 rounded-xl transition-colors font-bold text-sm">
+                    Let me re-read &amp; check again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HIGH SCORE CELEBRATION MODAL (Triggered when final total > 75) -->
+    <div id="high-score-modal" class="fixed inset-0 bg-renal-950/90 z-[70] hidden items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-white p-7 sm:p-8 rounded-3xl max-w-md w-full shadow-[0_0_55px_rgba(14,165,233,0.35)] relative border-4 border-filtrate-500 animate-slide-in text-center">
+            <div class="animate-thermo-pulse inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-filtrate-50 text-filtrate-600 border-2 border-filtrate-300 mb-3">
+                <i class="ph-fill ph-trophy text-4xl"></i>
+            </div>
+            <div class="inline-block bg-thermo-50 text-thermo-800 border border-thermo-200 font-mono font-extrabold text-xs uppercase tracking-widest px-3.5 py-1 rounded-full mb-3">
+                Final Score: <span id="high-score-val">0</span> / 100
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-renal-900 mb-3">Outstanding Effort!</h2>
+            <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed bg-plasma-50 p-4 rounded-2xl border border-plasma-200 mb-6">
+                "Wow, that’s a great score! Mr Reeve is proud of you. If you think this app helped you, why not drop him an email to say what you liked or how it could be improved… you know you want to!"
+            </p>
+            <button onclick="closeHighScoreModal()" class="w-full py-3.5 bg-gradient-to-r from-filtrate-600 to-thermo-600 hover:from-filtrate-700 hover:to-thermo-700 text-white rounded-xl transition-all font-bold shadow-md text-sm sm:text-base flex items-center justify-center gap-2">
+                <i class="ph-bold ph-arrow-left"></i> Back to My Score Card
+            </button>
+        </div>
+    </div>
+
+    <!-- APP LOGIC -->
+    <script>
+        // =========================================================================
+        // OCR A-LEVEL BIOLOGY CHAPTER 15 (MODULES 5.1.1 & 5.1.2) DATA BANK
+        // =========================================================================
+        const DATA = {
+            // 18 Exact OCR A Key Terms & Definitions (3 rounds of 6)
+            match: [
+                { q: "Homeostasis", a: "Maintenance of a constant internal environment within narrow limits despite external and internal fluctuations." },
+                { q: "Negative feedback", a: "Control mechanism in which a deviation from the set point triggers effectors that reverse the change back to norm." },
+                { q: "Positive feedback", a: "Mechanism that amplifies a deviation away from the norm (e.g., oxytocin in childbirth or Na⁺ influx in axons)." },
+                { q: "Ectotherm", a: "An animal (e.g., lizard, fish) that relies primarily on external environmental heat and behaviour to regulate temperature." },
+                { q: "Endotherm", a: "A mammal or bird that uses internal metabolic heat and physiological mechanisms to maintain stable core temperature." },
+                { q: "Vasodilation", a: "Relaxation of smooth muscle in skin arterioles increasing blood flow near the surface to radiate excess heat." },
+                { q: "Thermoregulatory centre", a: "Region of the hypothalamus monitoring core blood temperature and peripheral skin inputs to coordinate responses." },
+                { q: "Excretion", a: "Removal of toxic or excess metabolic waste products (such as CO₂, urea, and bile pigments) from the body." },
+                { q: "Hepatocyte", a: "Metabolically active liver cell performing deamination, urea synthesis, detoxification, and glycogen storage." },
+                { q: "Deamination", a: "Removal of the toxic amine group from excess amino acids in hepatocytes, producing ammonia and a keto acid." },
+                { q: "Ornithine cycle", a: "ATP-driven liver pathway combining toxic ammonia with CO₂ to produce far less toxic, soluble urea." },
+                { q: "Ultrafiltration", a: "High-pressure filtration of water and small solutes from glomerular capillaries into Bowman's capsule." },
+                { q: "Podocyte", a: "Specialised epithelial cell lining Bowman's capsule with interlocking finger-like pedicels forming filtration slits." },
+                { q: "Selective reabsorption", a: "Reabsorption of 100% of glucose and amino acids (plus water/ions) from the proximal convoluted tubule into blood." },
+                { q: "Loop of Henle", a: "Hairpin nephron tubule descending into the renal medulla that establishes a low water potential salt gradient." },
+                { q: "Countercurrent multiplier", a: "Mechanism in the Loop of Henle where opposite filtrate flow multiplies solute concentration deep in the medulla." },
+                { q: "ADH & aquaporins", a: "Pituitary hormone that causes vesicles containing water channel proteins to fuse with collecting duct membranes." },
+                { q: "Haemodialysis", a: "Clinical treatment passing blood countercurrent to dialysis fluid across a partially permeable membrane to clear urea." }
+            ],
+
+            // 30 High-Challenge OCR A MCQs — ALL 4 OPTIONS STRICTLY BALANCED IN LENGTH
+            quiz: [
+                {
+                    q: "Why is it essential for mammals to maintain core body temperature and blood pH within very narrow homeostatic limits?",
+                    options: [
+                        "Prevents enzyme tertiary denaturation and maintains optimal reaction rates",
+                        "Eliminates the need for any aerobic respiration inside skeletal muscle fibres",
+                        "Prevents red blood cells from transporting carbon dioxide across alveoli",
+                        "Guarantees that positive feedback loops run continuously inside every organ"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which of the following biological events is an example of POSITIVE feedback rather than negative feedback?",
+                    options: [
+                        "Oxytocin stimulating stronger uterine contractions during mammalian childbirth",
+                        "Arteriolar vasodilation and sweating cooling core blood back to 37°C",
+                        "ADH increasing water reabsorption when blood water potential drops low",
+                        "Insulin stimulating liver glycogenesis after a carbohydrate-rich lunch"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why is it advantageous for an animal to possess SEPARATE negative feedback effectors for correcting rises versus falls around a set point?",
+                    options: [
+                        "Allows rapid, fine control preventing large overshoots in either direction",
+                        "Eliminates all communication between sensory receptors and the hypothalamus",
+                        "Stops ectotherms from ever needing to bask in morning sunlight for warmth",
+                        "Allows positive feedback to replace homeostatic equilibrium during sleep"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "How does a desert lizard (an ECTOTHERM) primarily raise its body temperature after a cool night?",
+                    options: [
+                        "Basks in direct sunlight orienting its broad flank perpendicular to rays",
+                        "Triggers rapid involuntary skeletal muscle shivering using liver glycogen",
+                        "Dilates dermal sweat glands and increases resting thyroid hormone output",
+                        "Contracts erector pili muscles to trap a thick insulating blanket of air"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "What is a major physiological ADVANTAGE of being an ectotherm compared with an endotherm?",
+                    options: [
+                        "Uses far less food energy for heat so can survive long periods without eating",
+                        "Remains equally active during freezing arctic winters and nocturnal frosts",
+                        "Maintains a constant 37°C core temperature regardless of ambient weather",
+                        "Can inhabit polar oceans without relying on external thermal energy sources"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "How do PERIPHERAL thermoreceptors in the skin assist the hypothalamus in mammalian thermoregulation?",
+                    options: [
+                        "Give early warning of external ambient shifts before core blood temp changes",
+                        "Directly pump warm blood from the hepatic portal vein to the skin surface",
+                        "Secrete adrenaline directly onto sweat glands to initiate cooling evaporation",
+                        "Replace the hypothalamus completely whenever ambient temperatures exceed 25°C"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "When core blood temperature rises above 37°C in a human, how do skin arterioles and shunt vessels respond?",
+                    options: [
+                        "Arterioles vasodilate and shunt vessels constrict, sending more blood near skin",
+                        "Arterioles vasoconstrict and shunt vessels dilate, diverting blood away from skin",
+                        "Both skin arterioles and shunt vessels close completely to halt all radiation",
+                        "Skin capillaries actively migrate upward through dead epidermis layers quickly"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "How does sweating effectively cool an overheated mammal?",
+                    options: [
+                        "Evaporation of water absorbs latent heat of vaporisation from the skin surface",
+                        "Liquid sweat acts as a waterproof insulating layer blocking thermal radiation",
+                        "Dissolved urea inside sweat freezes immediately upon touching warm dry air",
+                        "Sweat glands actively pump heat molecules out of erythrocytes into hair shafts"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why does involuntary SHIVERING help restore core body temperature when a mammal is exposed to cold?",
+                    options: [
+                        "Rapid muscle contractions increase exothermic aerobic respiration, releasing heat",
+                        "Shivering dilates skin arterioles so warm ambient air diffuses into dermis",
+                        "Shivering closes all renal nephrons so warm urine stays stored inside blood",
+                        "Shivering converts subcutaneous adipose tissue directly into sweat vapour"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why is the elimination of undigested cellulose in faeces classified as EGESTION rather than EXCRETION?",
+                    options: [
+                        "Cellulose never entered body cells or resulted from cellular metabolism",
+                        "Cellulose is synthesised inside hepatocytes during the ornithine cycle",
+                        "Cellulose is filtered out of glomerular blood capillaries by podocytes",
+                        "Cellulose is a toxic nitrogenous product of amino acid deamination"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which two blood vessels supply blood INTO the mammalian liver, and which vessel drains blood OUT?",
+                    options: [
+                        "Hepatic artery and hepatic portal vein IN; hepatic vein OUT",
+                        "Renal artery and pulmonary vein IN; hepatic portal vein OUT",
+                        "Hepatic vein and hepatic portal vein IN; hepatic artery OUT",
+                        "Afferent arteriole and hepatic artery IN; efferent arteriole OUT"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "What is the specific function of KUPFFER CELLS lining the liver sinusoids?",
+                    options: [
+                        "Specialised macrophages that break down aged erythrocytes and recycle iron",
+                        "Exocrine secretory cells that release amylase into the pancreatic duct",
+                        "Ciliated epithelial cells that waft bile pigments upward toward the lungs",
+                        "Endocrine islet cells that secrete insulin directly into hepatic veins"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why must excess amino acids be deaminated and converted into UREA in the liver rather than excreted directly as ammonia in mammals?",
+                    options: [
+                        "Ammonia is highly toxic and alkaline; urea is far less toxic and safely soluble",
+                        "Ammonia is completely insoluble in plasma; urea is a solid gas exhaled by lungs",
+                        "Urea contains ten times more stored ATP energy than unused dietary amino acids",
+                        "Mammalian nephrons lack pores large enough for tiny ammonia ions to pass"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which enzyme inside hepatocyte peroxisomes rapidly detoxifies metabolic hydrogen peroxide (H₂O₂) into water and oxygen?",
+                    options: [
+                        "Catalase",
+                        "Amylase",
+                        "Urease",
+                        "Lipase"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "In a mammalian kidney cross-section, which nephron structures are located primarily in the outer CORTEX versus the inner MEDULLA?",
+                    options: [
+                        "Bowman's capsules, PCT &amp; DCT in cortex; Loops of Henle &amp; collecting ducts in medulla",
+                        "Loops of Henle &amp; collecting ducts in cortex; glomeruli &amp; Bowman's capsules in medulla",
+                        "Renal pelvis &amp; ureter in cortex; hepatic lobules &amp; sinusoids in medulla",
+                        "Collecting ducts only in cortex; afferent arterioles &amp; podocytes in medulla"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "How is high hydrostatic pressure generated inside the glomerulus to drive ULTRAFILTRATION?",
+                    options: [
+                        "Afferent arteriole entering glomerulus is wider than efferent arteriole leaving",
+                        "Efferent arteriole leaving glomerulus is wider than afferent arteriole entering",
+                        "Podocyte pedicels contract rhythmically using ATP to squeeze blood plasma",
+                        "Collecting duct aquaporins actively pump urine backward into Bowman's capsule"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which layer of the glomerular filtration barrier acts as the primary fine molecular sieve blocking large plasma proteins (>69,000 Da)?",
+                    options: [
+                        "The collagen-rich basement membrane",
+                        "The wide fenestrated capillary endothelium",
+                        "The brush-border microvilli of the PCT",
+                        "The impermeable walls of the ascending limb"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which substances are normally present in healthy glomerular filtrate inside Bowman's capsule?",
+                    options: [
+                        "Water, glucose, amino acids, mineral ions, and urea (no proteins/RBCs)",
+                        "Water, erythrocytes, large plasma albumin proteins, and insoluble glycogen",
+                        "Urea and pure distilled water only (all glucose stays inside capillaries)",
+                        "Lymphocytes, platelets, fibrinogen, and whole undigested dietary triglycerides"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "How are epithelial cells of the Proximal Convoluted Tubule (PCT) structurally adapted for SELECTIVE REABSORPTION?",
+                    options: [
+                        "Microvilli brush border, abundant mitochondria, and Na⁺/glucose co-transporters",
+                        "Thick waterproof suberin walls lacking mitochondria or membrane carrier proteins",
+                        "Wide intercellular gaps allowing erythrocytes to pass straight back into urine",
+                        "Ciliated flagella that sweep solid urea crystals rapidly toward the bladder"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "How is 100% of filtered glucose reabsorbed from the PCT lumen back into the peritubular capillaries?",
+                    options: [
+                        "Na⁺ pumped out at basal membrane drives Na⁺/glucose co-transport across microvilli",
+                        "Simple passive diffusion down a steep gradient without any membrane proteins",
+                        "Osmotic water pull forces glucose molecules through tight junctions directly",
+                        "Endocytosis of large glucose vesicles triggered by posterior pituitary ADH"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "How do the descending and ascending limbs of the Loop of Henle differ in permeability and ion transport?",
+                    options: [
+                        "Descending is water-permeable; ascending is water-impermeable &amp; pumps Na⁺/Cl⁻ out",
+                        "Descending pumps Na⁺/Cl⁻ out actively; ascending is impermeable to ions &amp; H₂O",
+                        "Both limbs are completely waterproof and rely on ADH to open aquaporin channels",
+                        "Descending absorbs urea actively; ascending secretes large plasma proteins into urine"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why do desert mammals such as kangaroo rats possess exceptionally LONG Loops of Henle extending deep into a thick renal medulla?",
+                    options: [
+                        "Creates an extremely low medullary water potential to produce very concentrated urine",
+                        "Increases glomerular blood pressure so ten times more water is excreted daily",
+                        "Stores large volumes of liquid drinking water inside wide hollow hairpin loops",
+                        "Prevents selective reabsorption of glucose so urine remains dilute and sweet"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "When blood water potential drops too low (dehydration), which receptors detect the change and where is ADH released into the blood?",
+                    options: [
+                        "Hypothalamic osmoreceptors detect it; posterior pituitary releases ADH",
+                        "Carotid baroreceptors detect it; adrenal medulla releases ADH",
+                        "Pancreatic beta cells detect it; anterior pituitary releases ADH",
+                        "Skin thermoreceptors detect it; renal cortex releases ADH"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "How does ADH increase water reabsorption in the collecting duct?",
+                    options: [
+                        "Binds receptors, triggering cAMP cascade so aquaporin vesicles fuse with membrane",
+                        "Actively pumps water molecules directly across the lipid bilayer using ATP",
+                        "Blocks Na⁺/Cl⁻ pumps in the ascending limb so medullary water potential rises",
+                        "Constricts the ureter completely so urine flows backwards into renal arteries"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "If a healthy person drinks 1.5 litres of pure water rapidly, how does osmoregulation respond?",
+                    options: [
+                        "Blood Ψ rises, less ADH released, aquaporins withdrawn → large dilute urine",
+                        "Blood Ψ falls, more ADH released, aquaporins inserted → small concentrated urine",
+                        "Blood Ψ rises, more ADH released, ascending limb halts → zero urine produced",
+                        "Blood Ψ stays unchanged, liver stops urea synthesis → dark salty urine"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "During HAEMODIALYSIS, why does dialysis fluid contain the exact normal plasma concentration of glucose and zero urea?",
+                    options: [
+                        "Prevents net loss of blood glucose while maximising diffusion of urea out",
+                        "Forces glucose to diffuse rapidly out of blood while retaining blood urea",
+                        "Encourages active transport of plasma proteins across the dialysis membrane",
+                        "Raises blood osmotic potential so erythrocytes burst inside the dialyser"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why do blood and dialysis fluid flow in OPPOSITE (countercurrent) directions inside a haemodialysis machine?",
+                    options: [
+                        "Maintains a favourable urea concentration gradient along the entire membrane",
+                        "Ensures blood and dialysate reach 50% equilibrium halfway through the tubing",
+                        "Generates mechanical friction to warm cold blood without needing a heater",
+                        "Prevents heparin anticoagulant from diffusing into the patient's venous return"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why must a patient who has received a donor kidney transplant take lifelong immunosuppressant drugs?",
+                    options: [
+                        "Prevents T lymphocytes recognising non-self donor antigens and rejecting graft",
+                        "Stimulates pancreatic alpha cells to secrete extra ADH for the new nephrons",
+                        "Increases glomerular filtration rate tenfold during the first year after surgery",
+                        "Prevents the donated kidney from converting blood urea back into amino acids"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "In a lateral-flow urine pregnancy test, what is the role of the CONTROL line further along the strip?",
+                    options: [
+                        "Binds excess mobile tagged antibodies to confirm the test strip functioned",
+                        "Measures the exact blood glucose concentration to screen for diabetes",
+                        "Detects banned anabolic steroids simultaneously using mass spectrometry",
+                        "Captures red blood cells to check for glomerular basement membrane damage"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why does the presence of LARGE PLASMA PROTEINS in a patient's urine strongly indicate kidney damage?",
+                    options: [
+                        "Healthy glomerular basement membranes block large proteins from entering filtrate",
+                        "Healthy collecting ducts actively secrete albumin into urine only during sleep",
+                        "Healthy Loops of Henle synthesise collagen whenever ADH levels rise too high",
+                        "Healthy hepatocytes dump excess fibrinogen directly into the urinary ureter"
+                    ],
+                    ans: 0
+                }
+            ],
+
+            // 6 Classic OCR A 6-Mark Extended Response Questions
+            long: [
+                {
+                    q: "Compare how ectotherms and endotherms regulate their body temperature, describing the physiological responses of a mammal when core temperature falls below 37°C. (6 marks)",
+                    low: "Ectotherms like lizards bask in the sun or hide in the shade because they can't make much body heat. Endotherms like mammals use metabolism. When too cold, blood vessels constrict, hairs stand up, and muscles shiver to make heat.",
+                    med: "Ectotherms rely on external heat sources and behavioural adaptations (basking, burrowing, altering orientation/body surface area) using less food energy, though they are inactive in cold weather. Endotherms generate internal metabolic heat and maintain constant core temperature via the hypothalamus. When core temperature drops, the heat gain centre triggers skin arteriolar vasoconstriction (and shunt dilation), piloerection (trapping insulating air), skeletal muscle shivering (exothermic respiration), reduced sweating, and increased adrenaline/thyroxine metabolic rate.",
+                    high: "1. Ectotherms: rely predominantly on external environmental heat via behavioural adaptations (basking in sun, seeking shade/burrows, altering posture/surface area exposed); advantage = lower food/respiratory requirement; limit = activity restricted in cold.\n2. Endotherms: maintain constant core temperature (~37°C) using internal metabolic heat, coordinated by peripheral skin thermoreceptors and hypothalamic blood thermoreceptors (enabling activity across wide climates, at high energy cost).\n3. Cold response — Vasoconstriction: smooth muscle in skin arterioles contracts (and arteriovenous shunt vessels dilate), reducing blood flow through surface capillaries to minimise heat loss by radiation/convection.\n4. Cold response — Shivering: rapid, involuntary rhythmic contractions of skeletal muscles increase exothermic aerobic respiration, releasing thermal energy.\n5. Cold response — Insulation & Sweating: erector pili muscles contract raising body hairs/feathers to trap a thicker layer of insulating still air; sweat secretion decreases to minimise evaporative cooling.\n6. Cold response — Hormonal metabolism: secretion of adrenaline and thyroxine increases basal metabolic rate (exothermic respiration in liver/tissues), supplemented by behavioural responses (curling up, seeking shelter)."
+                },
+                {
+                    q: "Describe the histological structure of a liver lobule and explain the roles of hepatocytes in deamination, the ornithine cycle, and detoxification. (6 marks)",
+                    low: "The liver gets blood from the hepatic artery and hepatic portal vein which mixes in sinusoids around liver cells. Hepatocytes remove amine groups from spare amino acids to make ammonia, then turn ammonia into urea in the ornithine cycle, and break down alcohol and hydrogen peroxide.",
+                    med: "Oxygenated blood (hepatic artery) and nutrient-rich blood (hepatic portal vein) mix in wide permeable sinusoids running between rows of hepatocytes toward a central intra-lobular vein; Kupffer cells phagocytose old RBCs and bile drains into canaliculi. Hepatocytes deaminate excess amino acids into toxic ammonia + keto acids (respired/stored). In the ATP-driven ornithine cycle, ammonia combines with CO₂ to produce less toxic urea. Hepatocytes also detoxify H₂O₂ using catalase and ethanol using dehydrogenases.",
+                    high: "1. Dual blood supply & Lobules: liver consists of cylindrical hepatic lobules supplied by both the hepatic artery (oxygenated) and hepatic portal vein (nutrient-rich blood from gut).\n2. Sinusoids & Drainage: mixed blood flows through wide permeable sinusoids past rows of metabolically active hepatocytes (high mitochondria/Golgi/microvilli) into the central (intra-lobular) vein → hepatic vein; bile exits via bile canaliculi.\n3. Kupffer cells: specialised resident macrophages lining sinusoids that engulf and break down aged erythrocytes (recycling iron and converting haem to bilirubin).\n4. Deamination: excess amino acids cannot be stored; hepatocytes remove the amine group, producing highly toxic soluble ammonia (NH₃) and an organic keto acid (used in respiration or converted to glycogen/fat).\n5. Ornithine cycle: ATP-powered cyclic pathway in hepatocytes combining toxic ammonia with CO₂ (2NH₃ + CO₂ → CO(NH₂)₂ + H₂O) to form far less toxic, water-soluble urea for blood transport to kidneys.\n6. Detoxification: catalase breaks down toxic hydrogen peroxide (2H₂O₂ → 2H₂O + O₂), while ethanol dehydrogenase and ethanal dehydrogenase oxidise alcohol → ethanal → ethanoate → acetyl CoA for respiration."
+                },
+                {
+                    q: "Explain how ultrafiltration occurs in Bowman's capsule and how the proximal convoluted tubule (PCT) is adapted for selective reabsorption of glucose and water. (6 marks)",
+                    low: "The arteriole going into the glomerulus is wider than the one leaving, creating high pressure that forces water, glucose, ions, and urea out while proteins stay in. The PCT has microvilli and mitochondria to pump all the glucose back into the blood, and water follows by osmosis.",
+                    med: "A wider afferent arteriole and narrower efferent arteriole create high hydrostatic pressure inside the glomerulus, forcing water and small solutes (glucose, amino acids, ions, urea) across capillary fenestrations, the fine basement membrane sieve (blocks proteins >69,000 Da and RBCs), and podocyte filtration slits into Bowman's capsule. In the PCT, epithelial cells have microvilli (large SA) and many mitochondria (ATP): active Na⁺ pumping at the basal membrane drives Na⁺/glucose co-transport across the lumen wall, and water follows by osmosis.",
+                    high: "1. High hydrostatic pressure: the afferent arteriole entering the glomerulus has a wider lumen than the efferent arteriole leaving, creating high blood hydrostatic pressure driving ultrafiltration.\n2. Three-layer filtration barrier: filtrate passes through (a) fenestrations/pores in glomerular capillary endothelium, (b) the collagen-rich basement membrane (acts as the fine molecular sieve blocking RBCs and plasma proteins >69,000 Da), and (c) filtration slits between interlocking podocyte pedicels.\n3. Filtrate composition: water, glucose, amino acids, mineral ions, and urea enter Bowman's capsule; retained plasma proteins keep glomerular water potential low.\n4. PCT structural adaptations: cuboidal epithelial cells possess a microvilli brush border (vast surface area), dense co-transporter proteins, tight junctions, and abundant mitochondria (ATP) plus close peritubular capillaries.\n5. Selective reabsorption of glucose: Na⁺/K⁺ pumps actively transport Na⁺ out of PCT cells into blood across the basal membrane, creating a low intracellular Na⁺ gradient that drives facilitated co-transport of Na⁺ + 100% of glucose (and amino acids) from filtrate into PCT cells, then into blood.\n6. Water reabsorption: reabsorption of solutes lowers blood water potential relative to filtrate, so ~85% of water returns to peritubular capillaries by osmosis."
+                },
+                {
+                    q: "Explain how the Loop of Henle acts as a countercurrent multiplier to establish a steep water potential gradient in the renal medulla, enabling concentrated urine to be formed. (6 marks)",
+                    low: "The ascending limb pumps salts out into the medulla so it gets very salty, and water cannot leave there. Water leaves the descending limb by osmosis as it goes down, making the fluid super concentrated at the bottom. Then water also leaves the collecting duct by osmosis.",
+                    med: "Filtrate flows in opposite directions down the descending limb and up the ascending limb (countercurrent). The ascending limb is impermeable to water and actively pumps Na⁺ and Cl⁻ ions out into the surrounding medulla tissue fluid, lowering its water potential. The descending limb is permeable to water, so water leaves by osmosis into the medulla (removed by vasa recta capillaries), concentrating filtrate toward the hairpin apex. This countercurrent multiplier establishes a steep water potential gradient down the medulla, drawing water out of the collecting duct by osmosis.",
+                    high: "1. Countercurrent arrangement: filtrate flows downward in the descending limb and upward in the parallel ascending limb, multiplying the solute gradient down into the renal medulla.\n2. Ascending limb (upper thick region): walls are IMPERMEABLE to water; Na⁺ and Cl⁻ ions are actively pumped out of the filtrate into the surrounding medullary tissue fluid (and diffuse out passively from the lower thin ascending limb).\n3. Medullary water potential: accumulation of Na⁺ and Cl⁻ ions creates an increasingly negative (low) water potential deep in the renal medulla.\n4. Descending limb: walls are highly PERMEABLE to water (and relatively impermeable to ions); water leaves the filtrate by osmosis into the hypertonic medulla and is carried away by surrounding vasa recta capillaries.\n5. Hairpin apex: as water leaves along the descending limb, filtrate becomes progressively more concentrated, reaching maximum concentration (lowest Ψ) at the bottom apex — feeding high-salt filtrate into the ascending limb to multiply the gradient further.\n6. Collecting duct outcome: as filtrate passes down the collecting duct through the increasingly concentrated medulla, a continuous favourable water potential gradient draws water out by osmosis (under ADH control), producing concentrated hypertonic urine."
+                },
+                {
+                    q: "Explain the negative feedback mechanism of osmoregulation involving the hypothalamus, posterior pituitary gland, ADH, and collecting duct cells when blood water potential falls. (6 marks)",
+                    low: "When you are dehydrated, osmoreceptors in the hypothalamus notice and tell the pituitary to release ADH. ADH travels in the blood to the kidney collecting duct and puts water channels in the wall so more water goes back into the blood, making small dark urine.",
+                    med: "Low blood water potential (e.g., from sweating or high salt intake) causes water to leave osmoreceptor cells in the hypothalamus by osmosis, causing them to shrink. Neurosecretory cells send impulses to the posterior pituitary gland, releasing ADH into the blood. ADH binds receptors on collecting duct walls, triggering a cAMP second messenger cascade that causes vesicles containing aquaporins (water channels) to fuse with the lumen membrane. More water moves out by osmosis into the hypertonic medulla, restoring blood water potential and yielding small volumes of concentrated urine.",
+                    high: "1. Detection: when blood water potential (Ψ) falls (dehydration/sweating), water leaves osmoreceptor cells in the hypothalamus by osmosis, causing them to shrink and fire nervous impulses.\n2. Hormone release: impulses travel along neurosecretory cells to the posterior pituitary gland, stimulating exocytosis of Antidiuretic Hormone (ADH) directly into the bloodstream.\n3. Target binding & cAMP cascade: ADH binds complementary protein receptors on the plasma membranes of collecting duct epithelial cells, activating adenylate cyclase to convert ATP → cAMP (second messenger).\n4. Aquaporin insertion: cAMP activates a protein kinase cascade causing intracellular vesicles containing aquaporin (water channel) proteins to move to and fuse with the lumen-facing plasma membrane.\n5. Osmotic water recovery: increased membrane permeability allows more water to diffuse out of filtrate by osmosis down the steep water potential gradient into the hypertonic medulla and vasa recta capillaries.\n6. Negative feedback restoration: blood water potential rises back to the set point (detected by osmoreceptors, reducing ADH secretion), while a small volume of concentrated urine is excreted."
+                },
+                {
+                    q: "Evaluate haemodialysis, peritoneal dialysis, and kidney transplantation as treatments for kidney failure, and explain how monoclonal antibodies are used in urine pregnancy testing. (6 marks)",
+                    low: "Haemodialysis filters blood through a machine several times a week with dialysis fluid to remove urea. Peritoneal dialysis uses the belly lining at home. A transplant gives freedom from dialysis, though you need immunosuppressant drugs. Pregnancy tests use monoclonal antibodies that stick to hCG and make a blue line.",
+                    med: "Haemodialysis passes blood countercurrent to dialysate (zero urea, normal glucose/ions) across a partially permeable membrane to remove urea without losing glucose, requiring clinic sessions and strict diet. Peritoneal dialysis uses the patient's peritoneum as a membrane (more mobile, infection risk). Kidney transplants restore normal lifestyle and are cheaper long term, but face donor shortages, surgical risk, and lifelong immunosuppressants. Pregnancy strips use mobile dye-tagged anti-hCG monoclonal antibodies that bind urinary hCG and get trapped by immobilised anti-hCG antibodies at the test window.",
+                    high: "1. Haemodialysis: blood flows countercurrent to dialysis fluid (0 urea, normal plasma glucose &amp; ions, plus heparin) across a partially permeable membrane — effectively clears urea/excess salts, but ties patients to frequent multi-hour sessions and strict fluid/protein diets.\n2. Peritoneal dialysis: dialysate placed in abdominal cavity uses the patient's own peritoneum as the exchange membrane — allows mobility/home care, but requires daily exchanges and risks abdominal infection (peritonitis).\n3. Kidney transplant evaluation: gives highest quality of life, normal diet, and lower long-term cost, BUT limited by donor availability, surgical risk, ~10–15 yr graft lifespan, and lifelong immunosuppressant drugs (raising infection/cancer risk).\n4. Pregnancy test — Urine &amp; Mobile antibodies: early placenta secretes hCG into urine; as urine moves up the wick, hCG binds complementary mobile monoclonal anti-hCG antibodies conjugated to coloured beads.\n5. Test window: mobile hCG-antibody complexes reach the test zone and bind to IMMOBILISED anti-hCG antibodies, trapping coloured beads to produce a visible positive line.\n6. Control window: unbound excess mobile antibodies continue past to the control zone and bind immobilised secondary antibodies, forming a control line confirming the test worked."
+                }
+            ],
+
+            // Fallback Process Sorter Data (2 stages x 5 steps = 10 marks)
+            sorterStages: [
+                {
+                    steps: [
+                        { id: 1, text: "High pressure from the wider afferent arteriole drives ultrafiltration across the basement membrane into Bowman's capsule." },
+                        { id: 2, text: "In the PCT, Na⁺/glucose co-transport reabsorbs 100% of glucose and amino acids (with ~85% water following by osmosis)." },
+                        { id: 3, text: "In the Loop of Henle, the ascending limb pumps Na⁺/Cl⁻ out while water leaves the descending limb (countercurrent multiplier)." },
+                        { id: 4, text: "In the DCT and collecting duct, ADH regulates aquaporin insertion to fine-tune final water and ion reabsorption." },
+                        { id: 5, text: "Concentrated urea-rich urine drains from collecting ducts into the renal pelvis and down the ureter to the bladder." }
+                    ]
+                },
+                {
+                    steps: [
+                        { id: 1, text: "Dehydration lowers blood water potential; water leaves hypothalamic osmoreceptors by osmosis, causing them to shrink." },
+                        { id: 2, text: "Hypothalamic neurosecretory cells stimulate the posterior pituitary gland to secrete ADH into the bloodstream." },
+                        { id: 3, text: "ADH binds complementary receptors on collecting duct cells, activating adenylate cyclase to form cAMP." },
+                        { id: 4, text: "cAMP triggers vesicles containing aquaporin water channels to fuse with the collecting duct lumen membrane." },
+                        { id: 5, text: "More water diffuses out by osmosis into the hypertonic medulla, restoring blood Ψ and producing concentrated urine." }
+                    ]
+                }
+            ]
+        };
+
+        // =========================================================================
+        // APPLICATION STATE
+        // =========================================================================
+        let state = {
+            match: { q: null, a: null, solved: [], batch: 0, qs: [], as: [] },
+            quiz: { queue: [], retry: [], current: null, correct: 0, isRetryRound: false },
+            long: { scores: {}, current: 0, answers: {}, pendingHonesty: null },
+            lab: {
+                mode: 'diagram', // 'diagram' or 'sorter'
+                activeChipId: null,
+                activeChipEl: null,
+                svgScore: 0,
+                sorterStages: [
+                    { order: [], locked: [false, false, false, false, false], score: 0 },
+                    { order: [], locked: [false, false, false, false, false], score: 0 }
+                ],
+                selectedSwap: null
+            },
+            streak: 0
+        };
+
+        let actionState = {
+            pastPapers: false,
+            rewatchPAGs: false,
+            flashcards: false,
+            glossary: false,
+            copyWork: false,
+            seeTeacher: false,
+            none: false,
+            flashcardTopic: "",
+            glossaryWords: "",
+            copyWho: "",
+            copyDate: "",
+            teacherDate: "",
+            submitted: false
+        };
+
+        // =========================================================================
+        // INITIALISATION & NAVIGATION
+        // =========================================================================
+        function enterApp() {
+            const splash = document.getElementById('splash-screen');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.classList.add('hidden');
+                document.getElementById('app-header').classList.remove('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+                document.getElementById('main-body').classList.remove('overflow-hidden');
+                initApp();
+            }, 650);
+        }
+
+        function initApp() {
+            // 1. Setup Mix & Match
+            const mData = [...DATA.match].sort(() => Math.random() - 0.5);
+            state.match.qs = mData.map((m, i) => ({ t: m.q, id: i })).sort(() => Math.random() - 0.5);
+            state.match.as = mData.map((m, i) => ({ t: m.a, id: i })).sort(() => Math.random() - 0.5);
+            loadMatchBatch();
+
+            // 2. Setup Quiz (shuffled options + shuffled questions)
+            state.quiz.queue = DATA.quiz.map(q => {
+                const ansText = q.options[q.ans];
+                const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+                return { ...q, options: shuffled, ans: shuffled.indexOf(ansText) };
+            }).sort(() => Math.random() - 0.5);
+            nextQuiz();
+
+            // 3. Setup 6-Mark Questions
+            renderLong();
+
+            // 4. Setup Fallback Sorter
+            [0, 1].forEach(stageIdx => {
+                let items = [...DATA.sorterStages[stageIdx].steps];
+                do {
+                    items.sort(() => Math.random() - 0.5);
+                } while (items.every((item, idx) => item.id === idx + 1));
+                state.lab.sorterStages[stageIdx].order = items;
+                renderSorterStage(stageIdx);
+            });
+        }
+
+        function switchTab(id) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            document.getElementById(`nav-${id}`).classList.add('active');
+            document.getElementById(`tab-${id}`).classList.add('active');
+
+            if (id === 'dash') updateDashboard();
+        }
+
+        function updateStreak(isCorrect) {
+            const icon = document.getElementById('streak-icon');
+            if (isCorrect) {
+                state.streak++;
+                icon.classList.remove('animate-thermo-pulse', 'animate-shake', 'text-crimson-600');
+                icon.classList.add('text-filtrate-600');
+                void icon.offsetWidth;
+                icon.classList.add('animate-thermo-pulse');
+            } else {
+                state.streak = 0;
+                icon.classList.remove('animate-thermo-pulse', 'animate-shake', 'text-filtrate-600');
+                icon.classList.add('text-crimson-600');
+                void icon.offsetWidth;
+                icon.classList.add('animate-shake');
+            }
+            document.getElementById('streak-counter').innerText = state.streak;
+        }
+
+        // =========================================================================
+        // TAB 1: MIX & MATCH LOGIC
+        // =========================================================================
+        function loadMatchBatch() {
+            const qCol = document.getElementById('match-col-q');
+            const aCol = document.getElementById('match-col-a');
+            qCol.innerHTML = '';
+            aCol.innerHTML = '';
+
+            document.getElementById('match-round').innerText = state.match.batch + 1;
+
+            const start = state.match.batch * 6;
+            const end = start + 6;
+
+            const currentQs = state.match.qs.filter(item => item.id >= start && item.id < end);
+            const currentAs = state.match.as.filter(item => item.id >= start && item.id < end);
+
+            currentQs.forEach(item => {
+                if (state.match.solved.includes(item.id)) return;
+                const btn = document.createElement('button');
+                btn.className = "match-q w-full text-left p-4 rounded-xl shadow-sm border-2 border-plasma-200 bg-white font-semibold hover:border-filtrate-500 transition-all text-renal-900 text-sm sm:text-base";
+                btn.innerText = item.t;
+                btn.dataset.id = item.id;
+                btn.onclick = () => handleMatch('q', item.id, btn);
+                qCol.appendChild(btn);
+            });
+
+            currentAs.forEach(item => {
+                if (state.match.solved.includes(item.id)) return;
+                const btn = document.createElement('button');
+                btn.className = "match-a w-full text-left p-4 rounded-xl shadow-sm border-2 border-plasma-200 bg-white font-medium hover:border-thermo-600 transition-all text-slate-700 text-sm";
+                btn.innerText = item.t;
+                btn.dataset.id = item.id;
+                btn.onclick = () => handleMatch('a', item.id, btn);
+                aCol.appendChild(btn);
+            });
+        }
+
+        function handleMatch(type, id, btn) {
+            if (state.match.solved.includes(id)) return;
+
+            document.querySelectorAll(`.match-${type}`).forEach(b => {
+                if (!state.match.solved.includes(parseInt(b.dataset.id))) {
+                    b.classList.remove('border-filtrate-600', 'bg-filtrate-50', 'border-thermo-600', 'bg-thermo-50');
+                }
+            });
+
+            if (type === 'q') {
+                state.match.q = state.match.q === id ? null : id;
+                if (state.match.q !== null) btn.classList.add('border-filtrate-600', 'bg-filtrate-50');
+            } else {
+                state.match.a = state.match.a === id ? null : id;
+                if (state.match.a !== null) btn.classList.add('border-thermo-600', 'bg-thermo-50');
+            }
+
+            if (state.match.q !== null && state.match.a !== null) {
+                const qb = document.querySelector(`.match-q[data-id="${state.match.q}"]`);
+                const ab = document.querySelector(`.match-a[data-id="${state.match.a}"]`);
+
+                if (state.match.q === state.match.a) {
+                    state.match.solved.push(state.match.q);
+                    qb.classList.add('hidden');
+                    ab.classList.add('hidden');
+                    updateStreak(true);
+
+                    const batchSolved = state.match.solved.filter(sid => sid >= state.match.batch * 6 && sid < (state.match.batch + 1) * 6).length;
+
+                    if (state.match.solved.length === 18) {
+                        document.getElementById('match-grid').classList.add('hidden');
+                        document.getElementById('match-complete').classList.remove('hidden');
+                    } else if (batchSolved === 6) {
+                        setTimeout(() => {
+                            state.match.batch++;
+                            loadMatchBatch();
+                        }, 400);
+                    }
+                } else {
+                    qb.classList.add('animate-shake', 'border-crimson-500', 'bg-red-50');
+                    ab.classList.add('animate-shake', 'border-crimson-500', 'bg-red-50');
+                    updateStreak(false);
+                    setTimeout(() => {
+                        qb.classList.remove('animate-shake', 'border-crimson-500', 'bg-red-50', 'border-filtrate-600', 'bg-filtrate-50');
+                        ab.classList.remove('animate-shake', 'border-crimson-500', 'bg-red-50', 'border-thermo-600', 'bg-thermo-50');
+                    }, 480);
+                }
+
+                state.match.q = null;
+                state.match.a = null;
+                document.getElementById('match-score').innerText = state.match.solved.length;
+            }
+        }
+
+        // =========================================================================
+        // TAB 2: KNOWLEDGE QUIZ LOGIC (30 Marks + Mastery Loop)
+        // =========================================================================
+        function nextQuiz() {
+            if (state.quiz.queue.length === 0) {
+                if (state.quiz.retry.length > 0) {
+                    state.quiz.queue = state.quiz.retry.sort(() => Math.random() - 0.5);
+                    state.quiz.retry = [];
+                    state.quiz.isRetryRound = true;
+                } else {
+                    document.getElementById('quiz-progress').innerText = "30 / 30";
+                    document.getElementById('quiz-container').classList.add('hidden');
+                    document.getElementById('quiz-complete').classList.remove('hidden');
+                    return;
+                }
+            }
+
+            state.quiz.current = state.quiz.queue.shift();
+            document.getElementById('quiz-progress').innerText = `${state.quiz.correct} / 30`;
+            document.getElementById('quiz-retry-badge').classList.toggle('hidden', !state.quiz.isRetryRound);
+            document.getElementById('quiz-question').innerText = state.quiz.current.q;
+
+            const opts = document.getElementById('quiz-options');
+            opts.innerHTML = '';
+            state.quiz.current.options.forEach((o, i) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-renal-700 bg-renal-800 hover:border-filtrate-400 hover:bg-renal-700 transition-colors font-medium text-sm sm:text-base";
+                btn.innerHTML = o;
+                btn.onclick = () => handleQuiz(i);
+                opts.appendChild(btn);
+            });
+        }
+
+        function handleQuiz(selIdx) {
+            const isCorrect = selIdx === state.quiz.current.ans;
+            const allBtns = document.getElementById('quiz-options').children;
+
+            for (let i = 0; i < allBtns.length; i++) {
+                allBtns[i].className = "w-full text-left p-4 rounded-xl border border-renal-800 bg-renal-950 opacity-50 pointer-events-none text-sm sm:text-base";
+                if (i === selIdx) {
+                    if (isCorrect) {
+                        allBtns[i].className = "w-full text-left p-4 rounded-xl border-2 border-balance-500 bg-balance-500/20 text-balance-100 font-bold pointer-events-none shadow-[0_0_15px_rgba(16,185,129,0.35)] text-sm sm:text-base";
+                    } else {
+                        allBtns[i].className = "w-full text-left p-4 rounded-xl border-2 border-crimson-500 bg-crimson-600/25 text-red-200 font-bold pointer-events-none animate-shake text-sm sm:text-base";
+                    }
+                }
+                if (i === state.quiz.current.ans && !isCorrect) {
+                    allBtns[i].className = "w-full text-left p-4 rounded-xl border-2 border-thermo-400 bg-thermo-500/20 text-thermo-100 font-semibold border-dashed pointer-events-none text-sm sm:text-base";
+                }
+            }
+
+            if (isCorrect) {
+                state.quiz.correct++;
+                updateStreak(true);
+            } else {
+                state.quiz.retry.push(state.quiz.current);
+                updateStreak(false);
+            }
+
+            setTimeout(nextQuiz, 1100);
+        }
+
+        // =========================================================================
+        // TAB 3: 6-MARK EXTENDED RESPONSE LOGIC (36 Marks + Clean Honesty Check)
+        // =========================================================================
+        function renderLong() {
+            const lCont = document.getElementById('long-list');
+            lCont.innerHTML = '';
+
+            const longTotal = Object.values(state.long.scores).reduce((a, b) => a + b, 0);
+            document.getElementById('long-score-live').innerText = longTotal;
+
+            if (state.long.current >= DATA.long.length) {
+                lCont.innerHTML = `
+                    <div class="text-center py-12 bg-balance-50 border border-balance-500 rounded-2xl text-balance-800">
+                        <i class="ph-fill ph-check-circle text-6xl mb-3 text-balance-600"></i>
+                        <h3 class="font-display text-2xl font-bold">All Six 6-Mark Questions Completed!</h3>
+                        <p class="mt-2 text-balance-700 font-medium">Total Extended Response Score: ${longTotal} / 36</p>
+                        <button onclick="state.long.current = 0; renderLong();" class="mt-5 px-5 py-2.5 bg-white border border-balance-200 text-balance-800 rounded-xl font-bold text-sm hover:bg-balance-100 transition-colors">Review Questions Again</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const i = state.long.current;
+            const item = DATA.long[i];
+            const isMarked = state.long.scores[i] !== undefined;
+            const currentAnswer = state.long.answers[i] || '';
+
+            const div = document.createElement('div');
+            div.className = "bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-plasma-200 animate-slide-in";
+            div.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-filtrate-50 text-filtrate-800 border border-filtrate-200 font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-lg">Question ${i + 1} of 6</span>
+                    <div class="flex gap-2">
+                        ${i > 0 ? `<button onclick="state.long.current--; renderLong();" class="text-xs font-bold text-slate-500 hover:text-filtrate-700 px-2 py-1"><i class="ph-bold ph-arrow-left"></i> Prev</button>` : ''}
+                        ${i < 5 ? `<button onclick="state.long.current++; renderLong();" class="text-xs font-bold text-slate-500 hover:text-filtrate-700 px-2 py-1">Skip <i class="ph-bold ph-arrow-right"></i></button>` : ''}
+                    </div>
+                </div>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-renal-900 mb-4 leading-snug">${item.q}</h3>
+
+                <textarea id="long-in-${i}" class="w-full h-36 p-4 border-2 border-plasma-200 rounded-xl mb-4 outline-none focus:border-filtrate-600 bg-plasma-50 text-slate-800 text-sm sm:text-base" placeholder="Write your exam-standard response using precise OCR A terminology..." oninput="state.long.answers[${i}] = this.value" ${isMarked ? 'disabled' : ''}>${currentAnswer}</textarea>
+
+                ${!isMarked ? `<button onclick="revealLong(${i})" id="btn-reveal-${i}" class="w-full bg-renal-900 hover:bg-renal-800 text-white font-bold py-3.5 rounded-xl transition-colors shadow-sm">Submit &amp; Reveal Leveled Model Answers</button>` : ''}
+
+                <div id="long-fb-${i}" class="${isMarked ? '' : 'hidden'} mt-6 space-y-4">
+                    <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                        <strong class="text-crimson-600 block mb-1 text-sm uppercase tracking-wider">Low Level (1–2 Marks) — GCSE-style phrasing</strong>
+                        <p class="text-sm text-slate-800">${item.low}</p>
+                    </div>
+                    <div class="bg-thermo-50 p-4 rounded-xl border border-thermo-200">
+                        <strong class="text-thermo-800 block mb-1 text-sm uppercase tracking-wider">Medium Level (3–4 Marks) — Good A-Level detail</strong>
+                        <p class="text-sm text-slate-800">${item.med}</p>
+                    </div>
+                    <div class="bg-balance-50 p-4 rounded-xl border border-balance-200">
+                        <strong class="text-balance-800 block mb-1 text-sm uppercase tracking-wider">High Level (5–6 Marks) — Full OCR A Mark-Scheme Precision</strong>
+                        <p class="text-sm text-slate-800 whitespace-pre-line leading-relaxed">${item.high}</p>
+                    </div>
+
+                    <div class="mt-4 border-t border-plasma-200 pt-4">
+                        <p class="font-bold text-renal-900 mb-3 text-sm">Self-assess and award yourself marks (0–6):</p>
+                        <div class="flex gap-2 flex-wrap mb-5">
+                            ${[0, 1, 2, 3, 4, 5, 6].map(m => `
+                                <button onclick="setLongScore(${i}, ${m})" class="w-11 h-11 rounded-xl border-2 font-bold transition-all ${state.long.scores[i] === m ? 'bg-filtrate-600 text-white border-filtrate-700 shadow-md scale-110' : 'border-plasma-200 bg-white text-slate-700 hover:border-filtrate-500 hover:text-filtrate-700'}">${m}</button>
+                            `).join('')}
+                        </div>
+                        <button onclick="nextLong()" class="w-full bg-thermo-600 hover:bg-thermo-700 text-white font-bold py-3.5 rounded-xl transition-colors flex justify-center items-center gap-2 shadow-sm">
+                            ${i === 5 ? 'Finish Extended Response' : 'Next 6-Mark Question'} <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            lCont.appendChild(div);
+        }
+
+        function revealLong(i) {
+            document.getElementById(`long-in-${i}`).disabled = true;
+            document.getElementById(`btn-reveal-${i}`).classList.add('hidden');
+            document.getElementById(`long-fb-${i}`).classList.remove('hidden');
+        }
+
+        function setLongScore(qId, score) {
+            // Trigger clean Honesty Check modal whenever a student selects 5 or 6 marks
+            if (score >= 5) {
+                state.long.pendingHonesty = { qId, score };
+                document.getElementById('honesty-marks-label').innerText = score;
+                openModal('honesty-modal');
+                return;
+            }
+            applyLongScore(qId, score);
+        }
+
+        function confirmHonestyScore() {
+            if (!state.long.pendingHonesty) return;
+            const { qId, score } = state.long.pendingHonesty;
+            state.long.pendingHonesty = null;
+            closeModals();
+            applyLongScore(qId, score);
+        }
+
+        function applyLongScore(qId, score) {
+            state.long.scores[qId] = score;
+            if (score >= 4) updateStreak(true);
+            renderLong();
+        }
+
+        function nextLong() {
+            state.long.current++;
+            renderLong();
+        }
+
+        // =========================================================================
+        // TAB 4: NEPHRON & THERMOREGULATION LAB (10 Marks — Dual Mode)
+        // =========================================================================
+        function getLabScore() {
+            const sorterTotal = state.lab.sorterStages[0].score + state.lab.sorterStages[1].score;
+            return Math.max(state.lab.svgScore, sorterTotal);
+        }
+
+        function updateLabScoreUI() {
+            document.getElementById('lab-score').innerText = getLabScore();
+        }
+
+        function toggleLabMode() {
+            const diagramEl = document.getElementById('lab-mode-diagram');
+            const sorterEl = document.getElementById('lab-mode-sorter');
+            const btn = document.getElementById('lab-mode-toggle');
+            const sub = document.getElementById('lab-subtitle');
+
+            if (state.lab.mode === 'diagram') {
+                state.lab.mode = 'sorter';
+                diagramEl.classList.add('hidden');
+                sorterEl.classList.remove('hidden');
+                btn.innerHTML = `<i class="ph-bold ph-swap"></i> Switch to Diagram Lab`;
+                sub.innerText = "Arrange each 5-step kidney or ADH mechanism in chronological order using tap-to-swap or ▲/▼ buttons. (2 stages × 5 marks)";
+            } else {
+                state.lab.mode = 'diagram';
+                sorterEl.classList.add('hidden');
+                diagramEl.classList.remove('hidden');
+                btn.innerHTML = `<i class="ph-bold ph-swap"></i> Switch to Process Sorter`;
+                sub.innerText = "Tap a label from the bank, then tap the matching drop zone on the physiological diagram. (2 diagrams × 5 marks)";
+            }
+        }
+
+        // --- Mode A: SVG Tap-to-Place ---
+        function showSvgSlide(idx) {
+            clearSvgChip();
+            [0, 1].forEach(i => {
+                document.getElementById(`svg-slide-${i}`).classList.toggle('hidden', i !== idx);
+                const tabBtn = document.getElementById(`svg-tab-${i}`);
+                if (i === idx) {
+                    tabBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-filtrate-600 bg-filtrate-600 text-white shadow-sm transition-all";
+                } else {
+                    tabBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-plasma-200 bg-white text-slate-700 hover:border-filtrate-500 transition-all";
+                }
+            });
+        }
+
+        function clearSvgChip() {
+            document.querySelectorAll('.tap-chip.selected').forEach(el => el.classList.remove('selected'));
+            state.lab.activeChipId = null;
+            state.lab.activeChipEl = null;
+        }
+
+        function handleSvgChipClick(id, el) {
+            if (el.classList.contains('used')) return;
+            if (state.lab.activeChipEl === el) {
+                clearSvgChip();
+                return;
+            }
+            clearSvgChip();
+            el.classList.add('selected');
+            state.lab.activeChipId = id;
+            state.lab.activeChipEl = el;
+        }
+
+        function handleSvgZoneClick(expectedId, zoneEl) {
+            if (zoneEl.classList.contains('zone-locked')) return;
+            if (!state.lab.activeChipId) {
+                zoneEl.classList.add('animate-shake');
+                setTimeout(() => zoneEl.classList.remove('animate-shake'), 350);
+                return;
+            }
+
+            if (state.lab.activeChipId === expectedId) {
+                zoneEl.innerText = state.lab.activeChipEl.innerText;
+                zoneEl.classList.add('zone-locked');
+                state.lab.activeChipEl.classList.remove('selected');
+                state.lab.activeChipEl.classList.add('used');
+
+                state.lab.svgScore++;
+                updateLabScoreUI();
+                updateStreak(true);
+                clearSvgChip();
+            } else {
+                updateStreak(false);
+                zoneEl.classList.add('animate-shake', 'border-crimson-500', 'bg-red-50');
+                setTimeout(() => zoneEl.classList.remove('animate-shake', 'border-crimson-500', 'bg-red-50'), 420);
+            }
+        }
+
+        // --- Mode B: Fallback Process Sorter ---
+        function showSorterStage(idx) {
+            state.lab.selectedSwap = null;
+            [0, 1].forEach(i => {
+                document.getElementById(`sorter-stage-${i}`).classList.toggle('hidden', i !== idx);
+                const tabBtn = document.getElementById(`sort-tab-${i}`);
+                if (i === idx) {
+                    tabBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-filtrate-600 bg-filtrate-600 text-white shadow-sm transition-all";
+                } else {
+                    tabBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-plasma-200 bg-white text-slate-700 hover:border-filtrate-500 transition-all";
+                }
+            });
+        }
+
+        function renderSorterStage(stageIdx) {
+            const container = document.getElementById(`sorter-list-${stageIdx}`);
+            const stage = state.lab.sorterStages[stageIdx];
+            container.innerHTML = '';
+
+            stage.order.forEach((step, posIdx) => {
+                const isLocked = stage.locked[posIdx];
+                const isSelected = state.lab.selectedSwap &&
+                                   state.lab.selectedSwap.stageIdx === stageIdx &&
+                                   state.lab.selectedSwap.posIdx === posIdx;
+
+                const card = document.createElement('div');
+                card.className = `sort-card flex items-center gap-3 p-3.5 rounded-xl border-2 ${isLocked ? 'locked-correct cursor-default' : 'bg-plasma-50 border-plasma-200 hover:border-filtrate-400 cursor-pointer'} ${isSelected ? 'selected-swap' : ''}`;
+
+                const badge = document.createElement('div');
+                badge.className = `w-8 h-8 shrink-0 rounded-lg font-display font-bold flex items-center justify-center text-sm ${isLocked ? 'bg-thermo-600 text-white' : 'bg-renal-900 text-filtrate-400'}`;
+                badge.innerHTML = isLocked ? `<i class="ph-bold ph-check"></i>` : `${posIdx + 1}`;
+
+                const textEl = document.createElement('div');
+                textEl.className = "flex-1 text-sm font-medium text-slate-800";
+                textEl.innerHTML = step.text;
+                if (!isLocked) {
+                    textEl.onclick = () => handleSorterTap(stageIdx, posIdx);
+                }
+
+                const controls = document.createElement('div');
+                controls.className = "flex flex-col gap-1 shrink-0";
+                if (!isLocked) {
+                    const upBtn = document.createElement('button');
+                    upBtn.type = "button";
+                    upBtn.className = "p-1.5 rounded-lg bg-white border border-plasma-200 hover:bg-filtrate-50 text-slate-600 disabled:opacity-30";
+                    upBtn.innerHTML = `<i class="ph-bold ph-caret-up text-xs"></i>`;
+                    upBtn.disabled = posIdx === 0 || stage.locked[posIdx - 1];
+                    upBtn.onclick = (e) => { e.stopPropagation(); swapSorterSteps(stageIdx, posIdx, posIdx - 1); };
+
+                    const downBtn = document.createElement('button');
+                    downBtn.type = "button";
+                    downBtn.className = "p-1.5 rounded-lg bg-white border border-plasma-200 hover:bg-filtrate-50 text-slate-600 disabled:opacity-30";
+                    downBtn.innerHTML = `<i class="ph-bold ph-caret-down text-xs"></i>`;
+                    downBtn.disabled = posIdx === 4 || stage.locked[posIdx + 1];
+                    downBtn.onclick = (e) => { e.stopPropagation(); swapSorterSteps(stageIdx, posIdx, posIdx + 1); };
+
+                    controls.appendChild(upBtn);
+                    controls.appendChild(downBtn);
+                } else {
+                    controls.innerHTML = `<span class="text-xs font-bold text-thermo-800 bg-thermo-100 px-2 py-1 rounded">Step ${posIdx + 1}</span>`;
+                }
+
+                card.appendChild(badge);
+                card.appendChild(textEl);
+                card.appendChild(controls);
+                container.appendChild(card);
+            });
+
+            document.getElementById(`sorter-badge-${stageIdx}`).innerText = `${stage.score} / 5 Locked`;
+            updateLabScoreUI();
+        }
+
+        function handleSorterTap(stageIdx, posIdx) {
+            const stage = state.lab.sorterStages[stageIdx];
+            if (stage.locked[posIdx]) return;
+            if (!state.lab.selectedSwap || state.lab.selectedSwap.stageIdx !== stageIdx) {
+                state.lab.selectedSwap = { stageIdx, posIdx };
+                renderSorterStage(stageIdx);
+            } else if (state.lab.selectedSwap.posIdx === posIdx) {
+                state.lab.selectedSwap = null;
+                renderSorterStage(stageIdx);
+            } else {
+                const fromPos = state.lab.selectedSwap.posIdx;
+                state.lab.selectedSwap = null;
+                swapSorterSteps(stageIdx, fromPos, posIdx);
+            }
+        }
+
+        function swapSorterSteps(stageIdx, fromPos, toPos) {
+            const stage = state.lab.sorterStages[stageIdx];
+            if (stage.locked[fromPos] || stage.locked[toPos]) return;
+            const temp = stage.order[fromPos];
+            stage.order[fromPos] = stage.order[toPos];
+            stage.order[toPos] = temp;
+            renderSorterStage(stageIdx);
+        }
+
+        function checkSorterOrder(stageIdx) {
+            const stage = state.lab.sorterStages[stageIdx];
+            let newlyLocked = 0;
+            let wrong = 0;
+
+            stage.order.forEach((step, posIdx) => {
+                if (!stage.locked[posIdx]) {
+                    if (step.id === posIdx + 1) {
+                        stage.locked[posIdx] = true;
+                        newlyLocked++;
+                    } else {
+                        wrong++;
+                    }
+                }
+            });
+
+            stage.score = stage.locked.filter(Boolean).length;
+            const fb = document.getElementById(`sorter-fb-${stageIdx}`);
+            fb.classList.remove('hidden', 'bg-thermo-50', 'text-thermo-800', 'bg-filtrate-50', 'text-filtrate-800');
+
+            if (stage.score === 5) {
+                fb.classList.add('bg-thermo-50', 'text-thermo-800');
+                fb.innerText = "Perfect chronological order! All 5 steps locked (+5/5 marks).";
+                document.getElementById(`sorter-check-${stageIdx}`).classList.add('hidden');
+                updateStreak(true);
+            } else {
+                fb.classList.add('bg-filtrate-50', 'text-filtrate-800');
+                fb.innerText = `${stage.score} of 5 steps are in the correct position. Reorder the remaining ${wrong} step(s) and check again.`;
+                if (newlyLocked > 0) updateStreak(true);
+                else updateStreak(false);
+            }
+            renderSorterStage(stageIdx);
+        }
+
+        // =========================================================================
+        // TAB 5: ACTION PLAN GATE & RESOURCES (Bonus up to +6 marks)
+        // =========================================================================
+        function toggleAction(action) {
+            const cb = document.getElementById(`chk-${action}`);
+            if (action === 'none') {
+                if (cb.checked) {
+                    ['pastPapers', 'rewatchPAGs', 'flashcards', 'glossary', 'copyWork', 'seeTeacher'].forEach(a => {
+                        document.getElementById(`chk-${a}`).checked = false;
+                        actionState[a] = false;
+                    });
+                }
+            } else {
+                if (cb.checked) {
+                    document.getElementById('chk-none').checked = false;
+                    actionState.none = false;
+                }
+            }
+            actionState[action] = cb.checked;
+
+            document.getElementById('input-flashcards').classList.toggle('hidden', !actionState.flashcards);
+            document.getElementById('input-glossary').classList.toggle('hidden', !actionState.glossary);
+            document.getElementById('input-copyWork').classList.toggle('hidden', !actionState.copyWork);
+            document.getElementById('input-seeTeacher').classList.toggle('hidden', !actionState.seeTeacher);
+        }
+
+        function submitActionPlan() {
+            if (actionState.flashcards) actionState.flashcardTopic = document.getElementById('val-flashcards').value.trim();
+            if (actionState.glossary) actionState.glossaryWords = document.getElementById('val-glossary').value.trim();
+            if (actionState.copyWork) {
+                actionState.copyWho = document.getElementById('val-copyWho').value.trim();
+                actionState.copyDate = document.getElementById('val-copyDate').value.trim();
+            }
+            if (actionState.seeTeacher) actionState.teacherDate = document.getElementById('val-seeTeacher').value.trim();
+
+            actionState.submitted = true;
+            document.getElementById('action-plan-section').classList.add('hidden');
+            document.getElementById('resources-grid').classList.remove('hidden');
+            document.getElementById('resources-intro').innerText = "Exam Prep, PAG 2 & Clinical guides unlocked! Use these resources to complete your action plan.";
+        }
+
+        function calculateBonusAndList() {
+            let rawBonus = 0;
+            let actionListHtml = "";
+
+            if (actionState.pastPapers) {
+                rawBonus += 3;
+                actionListHtml += "<div>• Complete OCR A Module 5.1.1 &amp; 5.1.2 Homeostasis past papers</div>";
+            }
+            if (actionState.rewatchPAGs) {
+                rawBonus += 3;
+                actionListHtml += "<div>• Review PAG 2 kidney dissection, Loop of Henle &amp; dialysis</div>";
+            }
+            if (actionState.flashcards) {
+                if (actionState.flashcardTopic) rawBonus += 3;
+                actionListHtml += `<div>• Flashcards (Weak topic: <span class="font-bold text-renal-900">${escapeHtml(actionState.flashcardTopic || 'Not specified')}</span>)</div>`;
+            }
+            if (actionState.glossary) {
+                if (actionState.glossaryWords) rawBonus += 3;
+                actionListHtml += `<div>• Glossary (Words: <span class="font-bold text-renal-900">${escapeHtml(actionState.glossaryWords || 'Not specified')}</span>)</div>`;
+            }
+            if (actionState.copyWork) {
+                if (actionState.copyWho || actionState.copyDate) rawBonus += 3;
+                actionListHtml += `<div>• Copy missed notes (From: <span class="font-bold text-renal-900">${escapeHtml(actionState.copyWho || 'N/A')}</span> on <span class="font-bold text-renal-900">${escapeHtml(actionState.copyDate || 'N/A')}</span>)</div>`;
+            }
+            if (actionState.seeTeacher) {
+                if (actionState.teacherDate) rawBonus += 3;
+                actionListHtml += `<div>• See teacher for help (Date: <span class="font-bold text-renal-900">${escapeHtml(actionState.teacherDate || 'N/A')}</span>)</div>`;
+            }
+
+            if (actionState.none || actionListHtml === "") {
+                actionListHtml = "<div class='italic text-slate-400'>No reflection actions selected.</div>";
+            }
+
+            const cappedBonus = Math.min(rawBonus, 6);
+            return { bonus: cappedBonus, html: actionListHtml };
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        // =========================================================================
+        // TAB 6: DASHBOARD, MODALS & SCORECARD REPORT (Out of 100)
+        // =========================================================================
+        function updateDashboard() {
+            const longTotal = Object.values(state.long.scores).reduce((a, b) => a + b, 0);
+            const labTotal = getLabScore();
+            const { bonus } = calculateBonusAndList();
+
+            document.getElementById('dash-match').innerText = state.match.solved.length;
+            document.getElementById('dash-quiz').innerText = state.quiz.correct;
+            document.getElementById('dash-long').innerText = longTotal;
+            document.getElementById('dash-lab').innerText = labTotal;
+            document.getElementById('dash-bonus').innerText = bonus;
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (id === 'name-modal') {
+                document.getElementById('name-error').classList.add('hidden');
+                document.getElementById('student-name-input').focus();
+            }
+        }
+
+        function closeModals() {
+            ['name-modal', 'scorecard-modal', 'modal-liver', 'modal-dialysis', 'modal-pag2', 'honesty-modal', 'high-score-modal'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            });
+            state.long.pendingHonesty = null;
+        }
+
+        function closeHighScoreModal() {
+            const el = document.getElementById('high-score-modal');
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function generateScorecard() {
+            const nameInput = document.getElementById('student-name-input');
+            const name = nameInput.value.trim();
+            if (!name) {
+                document.getElementById('name-error').classList.remove('hidden');
+                nameInput.focus();
+                return;
+            }
+
+            closeModals();
+
+            const matchScore = state.match.solved.length;
+            const quizScore = state.quiz.correct;
+            const labScore = getLabScore();
+            const longTotal = Object.values(state.long.scores).reduce((a, b) => a + b, 0);
+            const { bonus, html } = calculateBonusAndList();
+
+            const total = matchScore + quizScore + labScore + longTotal + bonus; // Max 100
+            const percent = Math.round((total / 100) * 100);
+
+            document.getElementById('sc-name').innerText = name;
+            document.getElementById('sc-match').innerText = matchScore;
+            document.getElementById('sc-quiz').innerText = quizScore;
+            document.getElementById('sc-lab').innerText = labScore;
+            document.getElementById('sc-long').innerText = longTotal;
+            document.getElementById('sc-bonus').innerText = bonus;
+            document.getElementById('sc-action-list').innerHTML = html;
+            document.getElementById('sc-total').innerText = total;
+            document.getElementById('sc-percent').innerText = percent;
+            document.getElementById('sc-timestamp').innerText = new Date().toLocaleString('en-GB');
+
+            openModal('scorecard-modal');
+
+            // Trigger celebratory pop-up on top of the scorecard if final score is over 75
+            if (total > 75) {
+                document.getElementById('high-score-val').innerText = total;
+                openModal('high-score-modal');
+            }
+
+            // UK English (en-GB) Web Speech API sign-off
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(
+                        `Well done ${name}. Thank you for locking in to your Homeostasis revision today.`
+                    );
+                    utterance.lang = 'en-GB';
+                    const voices = window.speechSynthesis.getVoices();
+                    const ukVoice = voices.find(v => v.lang === 'en-GB');
+                    if (ukVoice) utterance.voice = ukVoice;
+                    window.speechSynthesis.speak(utterance);
+                }
+            } catch (err) {
+                // Fail silently if speech synthesis is restricted
+            }
+        }
+    </script>
+</body>
+</html>
